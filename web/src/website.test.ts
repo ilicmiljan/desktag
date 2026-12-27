@@ -37,6 +37,10 @@ describe.each(PAGES)('[Integration] $address', ({ address, page }) => {
     expect(brokenLinks.map(({ url }) => url.href)).toEqual([])
   })
 
+  it.each(['vercel-analytics', 'vercel-speed-insights'])('has %s once, so that its visits are counted once', (name) => {
+    expect(page.querySelectorAll(name)).toHaveLength(1)
+  })
+
   it('leads to another language only where you pick one', () => {
     const wrongLinks = links.filter(({ url, language }) => getPage(url.pathname)?.documentElement.lang !== language)
 

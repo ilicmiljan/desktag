@@ -1,12 +1,14 @@
 ---
 import Default from '@astrojs/starlight/components/PageFrame.astro'
 import SiteFooter from '../SiteFooter.astro'
+import VisitStatistics from '../VisitStatistics.astro'
 ---
 
-{/* Starlight's own frame, with the footer of the website below the page. */}
+{/* Starlight's own frame, with the footer of the website below the page, and the visit statistics. */}
 <Default>
   <slot name="header" slot="header" />
   <slot name="sidebar" slot="sidebar" />
   <slot />
   <SiteFooter />
+  <VisitStatistics />
 </Default>
