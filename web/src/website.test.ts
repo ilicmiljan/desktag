@@ -51,6 +51,11 @@ describe.each(PAGES)('[Integration] $address', ({ address, page }) => {
     expect(page.querySelectorAll(name)).toHaveLength(1)
   })
 
+  // The preview gets its link in the browser. Its own test covers that.
+  it.skipIf(address.endsWith('/preview/'))('leads to the privacy page, because it counts visits', () => {
+    expect(links.map(({ url }) => url.pathname)).toContainEqual(expect.stringMatching(/\/privacy\/$/))
+  })
+
   it('leads to another language only where you pick one', () => {
     const wrongLinks = links.filter(({ url, language }) => getPage(url.pathname)?.documentElement.lang !== language)
 

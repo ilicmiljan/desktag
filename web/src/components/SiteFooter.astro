@@ -42,6 +42,7 @@ const docsPages = (await getCollection('docs', ({ data }) => !data.draft))
         <a href={linkTo('preview')}>{texts.navigation.preview}</a>
         <a href={`${linkTo('')}#build`}>{texts.navigation.build}</a>
         {REPOSITORY_URL && <a href={REPOSITORY_URL}>{texts.navigation.sourceCode}</a>}
+        <a href={linkTo('privacy')}>{texts.navigation.privacy}</a>
       </div>
       <div class="group">
         <h2>{texts.navigation.docs}</h2>

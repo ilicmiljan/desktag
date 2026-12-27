@@ -7,13 +7,18 @@ import Layout from '../../layouts/Layout.astro'
 
 export const getStaticPaths = getLanguagePaths
 
-const { preview, sections, boards, screens } = localize(Astro).texts
+const { texts, linkTo } = localize(Astro)
+const { navigation, preview, sections, boards, screens } = texts
 ---
 
 <Layout title={preview.page.title} description={preview.page.description}>
   <SiteHeader />
   {/* Only in the browser, because it starts with the settings that are saved there. */}
-  <PreviewPage texts={{ preview, sections, boards, screens }} client:only="react">
+  <PreviewPage
+    texts={{ preview, sections, boards, screens }}
+    privacyLink={{ name: navigation.privacy, href: linkTo('privacy') }}
+    client:only="react"
+  >
     <noscript slot="fallback">
       <main>
         <h1>{preview.title}</h1>

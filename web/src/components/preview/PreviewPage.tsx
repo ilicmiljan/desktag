@@ -8,8 +8,13 @@ import { useTagPreview } from './useTagPreview'
 import { useViewSettings } from './useViewSettings'
 import { ViewControls } from './ViewControls'
 
+type PreviewPageProps = {
+  texts: PreviewTexts
+  privacyLink: { name: string; href: string }
+}
+
 /** The tag, its settings and every screen it can show. */
-export function PreviewPage({ texts }: { texts: PreviewTexts }) {
+export function PreviewPage({ texts, privacyLink }: PreviewPageProps) {
   const [view, updateView] = useViewSettings()
   const preview = useTagPreview()
   const previewRef = useRef<HTMLDivElement>(null)
@@ -34,6 +39,10 @@ export function PreviewPage({ texts }: { texts: PreviewTexts }) {
       </div>
       <div className={styles.galleryColumn}>
         <Gallery texts={texts} selectedId={preview.selected.id} onSelect={selectScreen} view={view} />
+        {/* A footer below would push the tag out of view at the end of the page. */}
+        <a className={styles.privacy} href={privacyLink.href}>
+          {privacyLink.name}
+        </a>
       </div>
     </main>
   )
