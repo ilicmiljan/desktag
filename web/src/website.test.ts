@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { SITE_URL } from './data/project'
+import { IS_INDEXED, SITE_URL } from './data/project'
 
 // These tests read the finished pages in `dist`, which `npm test` builds first.
 
@@ -13,8 +13,8 @@ const PAGES = readdirSync('dist', { recursive: true, encoding: 'utf8' })
     page: new DOMParser().parseFromString(readFileSync(`dist/${file}`, 'utf8'), 'text/html'),
   }))
 
-/** The page for wrong addresses is not in the results of search engines. */
-const INDEXED_PAGES = PAGES.filter(({ address }) => address !== '/404.html')
+/** All except the page for wrong addresses. */
+const CONTENT_PAGES = PAGES.filter(({ address }) => address !== '/404.html')
 
 /** Words that stay lowercase in the middle of a title. */
 const SMALL_WORDS = /^(an?|and|for|of|the|der|den|für|per|und)$/
@@ -98,7 +98,7 @@ describe('[Integration] search engines', () => {
   })
 
   it('get the same address for a page from the list and from the page itself', () => {
-    const ownAddresses = INDEXED_PAGES.map(({ page }) =>
+    const ownAddresses = CONTENT_PAGES.map(({ page }) =>
       page.querySelector('link[rel="canonical"]')?.getAttribute('href'),
     )
 
@@ -106,16 +106,22 @@ describe('[Integration] search engines', () => {
   })
 
   it.each(['title', 'description'])('get a different %s for every page', (name) => {
-    const texts = INDEXED_PAGES.map(({ page }) => (name === 'title' ? page.title : getMeta(page, name)))
+    const texts = CONTENT_PAGES.map(({ page }) => (name === 'title' ? page.title : getMeta(page, name)))
 
     expect(texts).not.toContain('')
-    expect(new Set(texts).size).toBe(INDEXED_PAGES.length)
+    expect(new Set(texts).size).toBe(CONTENT_PAGES.length)
   })
 
   it('get the name of the website from the start page', () => {
     const data = getPage('/')?.querySelector('script[type="application/ld+json"]')?.textContent ?? '{}'
 
     expect(JSON.parse(data)).toMatchObject({ '@type': 'WebSite', name: 'DeskTag', url: `${SITE_URL}/` })
+  })
+
+  it('leave out every page while the website is not indexed', () => {
+    const indexedPages = CONTENT_PAGES.filter(({ page }) => getMeta(page, 'robots') !== 'noindex')
+
+    expect(indexedPages).toHaveLength(IS_INDEXED ? CONTENT_PAGES.length : 0)
   })
 
   it('leave out the page for wrong addresses', () => {

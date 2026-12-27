@@ -1,7 +1,9 @@
-import { SITE_URL } from '../data/project'
+import { IS_INDEXED, SITE_URL } from '../data/project'
 
-/** What the docs and the other pages both have in their head: icons, and the picture that apps show next to a link. */
-export const listSharedHeadTags = (imageDescription: string) =>
+const NOINDEX = { tag: 'meta', attrs: { name: 'robots', content: 'noindex' } } as const
+
+/** What the docs and the other pages both have in their head. */
+export const listSharedHeadTags = (imageDescription: string, isPageIndexed = true) =>
   [
     // Google Search and older browsers don't support the SVG icon.
     { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
@@ -10,4 +12,5 @@ export const listSharedHeadTags = (imageDescription: string) =>
     { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
     { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
     { tag: 'meta', attrs: { property: 'og:image:alt', content: imageDescription } },
+    ...(IS_INDEXED && isPageIndexed ? [] : [NOINDEX]),
   ] as const

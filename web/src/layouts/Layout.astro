@@ -26,10 +26,10 @@ const address = new URL(Astro.url.pathname, Astro.site)
     <title>{title}</title>
     <ThemeProvider />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
-    {listSharedHeadTags(texts.shareImage).map(({ tag: Tag, attrs }) => (
+    {listSharedHeadTags(texts.shareImage, isIndexed).map(({ tag: Tag, attrs }) => (
       <Tag {...attrs} />
     ))}
-    {isIndexed ? (
+    {isIndexed && (
       <>
         <link rel="canonical" href={address} />
         {LANGUAGES.map(({ lang }) => (
@@ -44,8 +44,6 @@ const address = new URL(Astro.url.pathname, Astro.site)
         <meta property="og:site_name" content="DeskTag" />
         <meta name="twitter:card" content="summary_large_image" />
       </>
-    ) : (
-      <meta name="robots" content="noindex" />
     )}
   </head>
   <body>
