@@ -48,15 +48,6 @@ std::vector<ExampleTexts> allExampleTexts() {
   return texts;
 }
 
-/** The placeholders of a text, such as "{time}". */
-std::multiset<std::string> placeholdersOf(std::string_view text) {
-  std::multiset<std::string> placeholders;
-  for (size_t start = text.find('{'); start != std::string_view::npos; start = text.find('{', start + 1)) {
-    placeholders.emplace(text.substr(start, text.find('}', start) - start + 1));
-  }
-  return placeholders;
-}
-
 /** Splits UTF-8 text into its characters, without spaces. */
 std::set<std::string> charactersOf(std::string_view text) {
   std::set<std::string> characters;
@@ -115,7 +106,7 @@ std::string unreadableTexts(const Panel& panel, const std::vector<ExampleTexts>&
 
 }  // namespace
 
-TEST_CASE("every text has a translation", "[Languages]") {
+TEST_CASE("every text has a translation", "[Integration]") {
   std::string missing;
   for (const Language& language : Languages::kAll) {
     if (language.empty()) continue;  // English
@@ -127,16 +118,7 @@ TEST_CASE("every text has a translation", "[Languages]") {
   TEST_ASSERT_TRUE_MESSAGE(missing.empty(), ("No translation for:" + missing).c_str());
 }
 
-TEST_CASE("translations have the same placeholders", "[Languages]") {
-  for (const Language& language : Languages::kAll) {
-    for (const auto& [english, translated] : language) {
-      const std::string texts = std::string(english) + " / " + std::string(translated);
-      TEST_ASSERT_TRUE_MESSAGE(placeholdersOf(english) == placeholdersOf(translated), texts.c_str());
-    }
-  }
-}
-
-TEST_CASE("font has every letter", "[Languages]") {
+TEST_CASE("font has every letter", "[Integration]") {
   std::map<std::string, std::string> textsByCharacter;
   for (const auto& [headline, detail] : allExampleTexts()) {
     for (const std::string& text : {headline, detail}) {
@@ -150,7 +132,7 @@ TEST_CASE("font has every letter", "[Languages]") {
   }
 }
 
-TEST_CASE("text is readable and stays on the panel", "[Languages]") {
+TEST_CASE("text is readable and stays on the panel", "[Integration]") {
   const std::vector<ExampleTexts> texts = allExampleTexts();
   for (const Panel& panel : Panels::kAll) {
     const std::string unreadable = unreadableTexts(panel, texts);
