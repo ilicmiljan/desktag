@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths: ['firmware/**', '.github/workflows/firmware.yml']
+  # On every pull request, because main only accepts one when these checks pass.
   pull_request:
-    paths: ['firmware/**', '.github/workflows/firmware.yml']
   workflow_dispatch:
 
 permissions:
