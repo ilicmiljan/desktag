@@ -92,6 +92,10 @@ describe.each(PAGES)('[Integration] $address', ({ address, page }) => {
     expect(files).toHaveLength(4)
     expect(files.filter((file) => !file || !existsSync(`dist${file}`))).toEqual([])
   })
+
+  it('has the picture for shared links in its language', () => {
+    expect(getMeta(page, 'og:image')).toBe(`${SITE_URL}/share-${page.documentElement.lang}.png`)
+  })
 })
 
 /** The addresses in a sitemap. */
