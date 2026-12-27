@@ -1,0 +1,20 @@
+dependencies:
+  espressif/thorvg:
+    component_hash: 22400d870ba6b1294a8c9531e74a786ae3117ae80e974c697390211ab329d4d2
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.1'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 1.1.4
+  idf:
+    source:
+      type: idf
+    version: 6.1.1
+direct_dependencies:
+- espressif/thorvg
+manifest_hash: 8ad1c22313d3ec8b9ab71fdc73f8e892dad25e1f1f562bd04b769d7ac846c9d6
+target: esp32s3
+version: 3.0.0

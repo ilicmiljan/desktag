@@ -1,0 +1,2 @@
+dependencies:
+  espressif/thorvg: "^1.1.4"
