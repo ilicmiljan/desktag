@@ -1,0 +1,32 @@
+---
+import { PreviewPage } from '../../components/preview/PreviewPage'
+import SiteHeader from '../../components/SiteHeader.astro'
+import { getLanguagePaths } from '../../i18n/languages'
+import { localize } from '../../i18n/localize'
+import Layout from '../../layouts/Layout.astro'
+
+export const getStaticPaths = getLanguagePaths
+
+const { preview, sections, boards, screens } = localize(Astro).texts
+---
+
+<Layout title={preview.page.title} description={preview.page.description}>
+  <SiteHeader />
+  {/* Only in the browser, because it starts with the settings that are saved there. */}
+  <PreviewPage texts={{ preview, sections, boards, screens }} client:only="react">
+    <noscript slot="fallback">
+      <main>
+        <h1>{preview.title}</h1>
+        <p>{preview.page.noScript}</p>
+      </main>
+    </noscript>
+  </PreviewPage>
+</Layout>
+
+<style>
+  main {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 28px var(--page-gutter);
+  }
+</style>

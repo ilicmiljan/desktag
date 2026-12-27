@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content'
+import { BOARDS } from '../data/boards'
+import { DONATION_URL, REPOSITORY_URL } from '../data/project'
+import { localize } from '../i18n/localize'
+import Logo from './Logo.astro'
+import { TagCanvas } from './TagCanvas'
+
+const { texts, linkTo } = localize(Astro)
+
+const docsPages = (await getCollection('docs', ({ data }) => !data.draft))
+  .map(({ id, data }) => ({
+    title: data.title,
+    order: data.sidebar.order ?? Number.MAX_VALUE,
+    href: `${import.meta.env.BASE_URL}${id}/`,
+  }))
+  .filter(({ href }) => href.startsWith(linkTo('docs')))
+  .toSorted((a, b) => a.order - b.order)
+---
+
+<footer class="footer">
+  <div class="content">
+    <div class="about">
+      <Logo />
+      <p class="license">{texts.navigation.license}</p>
+      {DONATION_URL && (
+        <a class="donation" href={DONATION_URL}>
+          <TagCanvas
+            screenId="coffee"
+            text={texts.screens.coffee}
+            view={{ board: 'waffle', upright: false, look: 'full-color' }}
+            width={132}
+            client:visible
+          />
+          {texts.navigation.donate}
+        </a>
+      )}
+    </div>
+    <nav class="links" aria-label={texts.navigation.footer}>
+      <div class="group">
+        <h2>DeskTag</h2>
+        <a href={linkTo('preview')}>{texts.navigation.preview}</a>
+        <a href={`${linkTo('')}#build`}>{texts.navigation.build}</a>
+        {REPOSITORY_URL && <a href={REPOSITORY_URL}>{texts.navigation.sourceCode}</a>}
+      </div>
+      <div class="group">
+        <h2>{texts.navigation.docs}</h2>
+        {docsPages.map(({ title, href }) => (
+          <a href={href}>{title}</a>
+        ))}
+      </div>
+      <div class="group">
+        <h2>{texts.navigation.boards}</h2>
+        {BOARDS.map(({ id, name, productUrl }) => (
+          <a href={productUrl}>
+            {name}, {texts.boards[id]}
+          </a>
+        ))}
+      </div>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+  }
+
+  .content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px 72px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 48px var(--page-gutter) 56px;
+  }
+
+  .content a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .content a:hover {
+    text-decoration: underline;
+  }
+
+  .about,
+  .group {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+  }
+
+  .license {
+    color: var(--text-muted);
+  }
+
+  .donation {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    font-weight: 550;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 72px;
+  }
+
+  .group h2 {
+    font-size: 1rem;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 560px) {
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 24px;
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import { REPOSITORY_URL } from '../../data/project'
+import { localize } from '../../i18n/localize'
+import { ButtonLink } from '../ButtonLink'
+import Section from './Section.astro'
+
+const { texts, linkTo } = localize(Astro)
+const { title, intro, guide, sourceCode } = texts.landing.contribute
+---
+
+<Section id="contribute" title={title} intro={intro}>
+  <div>
+    <ButtonLink href={linkTo('docs/customize')}>{guide}</ButtonLink>
+    {REPOSITORY_URL && (
+      <ButtonLink href={REPOSITORY_URL} variant="secondary">
+        {sourceCode}
+      </ButtonLink>
+    )}
+  </div>
+</Section>
+
+<style>
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>

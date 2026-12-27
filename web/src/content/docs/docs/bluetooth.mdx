@@ -1,0 +1,60 @@
+---
+title: Bluetooth
+description: How to set the status of a DeskTag over Bluetooth and answer taps.
+sidebar:
+  order: 2
+---
+
+import StatusTable from '../../../components/StatusTable.astro'
+
+## Connect
+
+The tag is visible as **DeskTag**, unless you change its Bluetooth name. It has one service with two characteristics. Only paired computers can use them.
+
+| Part           | UUID                                   |
+| -------------- | -------------------------------------- |
+| Service        | `9a8cf39e-4bf8-4df0-8717-86a5f671d1dc` |
+| Request        | `cd10f021-c2d1-4903-960f-380affc56681` |
+| Visible screen | `7d6b1347-b2f7-491c-8b98-4373d7d29718` |
+
+Pairing needs no code, so anyone nearby can pair with the tag. Add a passkey to the firmware where that matters.
+
+## Set your status
+
+Write a JSON message of up to 160 bytes to **Request**.
+
+```json
+{ "screen": "lunch", "values": { "time": "13:30", "name": "Sam" } }
+```
+
+`screen` is one of these:
+
+<StatusTable />
+
+## Fill in the small text
+
+Some screens need `values`. Without them, the tag leaves out the small text.
+
+| Value  | Where it appears                                                               |
+| ------ | ------------------------------------------------------------------------------ |
+| `time` | BRB, Lunch, Meeting, Busy, Focus and Gone home                                 |
+| `date` | OOTO                                                                           |
+| `name` | Who to ask instead, after a tap on BRB, Lunch, Meeting, WFH, OOTO or Gone home |
+
+To write your own small text, send `detail`:
+
+```json
+{ "screen": "lunch", "detail": "At the park" }
+```
+
+## Answer a tap
+
+Subscribe to **Visible screen** to know what the tag shows. When someone taps the tag while it shows a status such as Free or Busy, **Visible screen** changes to this:
+
+```json
+{ "screen": "knocked" }
+```
+
+You have 60 seconds to answer. Write a message such as `{ "screen": "coming" }` to **Request**. You can also reply with `five` or `sorry`. The tag shows your reply for 5 seconds, and then your status again.
+
+A notification can be cut off after 20 bytes, so read **Visible screen** after each one.

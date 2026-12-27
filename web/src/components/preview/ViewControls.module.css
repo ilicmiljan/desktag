@@ -1,0 +1,39 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.frameRate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  background: var(--control);
+  box-shadow: var(--shadow-inset);
+  font-size: 0.875rem;
+}
+
+.frameRate input {
+  width: 120px;
+  accent-color: var(--text);
+  cursor: pointer;
+}
+
+.frameRateValue {
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  /* One scrolling row, edge to edge. The vertical padding leaves room for focus rings. */
+  .controls {
+    flex-wrap: nowrap;
+    margin: -6px calc(-1 * var(--page-gutter));
+    padding: 6px var(--page-gutter);
+    overflow-x: auto;
+  }
+}

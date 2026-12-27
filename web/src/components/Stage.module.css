@@ -1,0 +1,9 @@
+/* The surface that a framed tag stands out from. */
+.stage {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-large);
+  background: radial-gradient(circle at 50% 25%, var(--stage-light), var(--stage) 75%);
+  box-shadow: var(--shadow-inset);
+  overflow: hidden;
+}

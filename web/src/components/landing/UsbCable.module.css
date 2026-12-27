@@ -1,0 +1,55 @@
+.cable {
+  position: absolute;
+  /* Drawn around the point where it meets the board, at 45 degrees on its edge. */
+  top: calc(50% + 50% * sin(45deg));
+  left: calc(50% + 50% * cos(45deg));
+  z-index: -1;
+  overflow: visible;
+}
+
+.cord,
+.cordLight {
+  fill: none;
+  stroke: #20262a;
+  stroke-width: 8;
+}
+
+.cordLight {
+  stroke: rgb(255 255 255 / 0.22);
+  stroke-width: 1.5;
+}
+
+.connector {
+  fill: #c5ced3;
+  stroke: #87939a;
+}
+
+.housing {
+  fill: #20262a;
+}
+
+.housingLight {
+  fill: rgb(255 255 255 / 0.22);
+}
+
+/* The plug is pulled back first, and then the cable drops out of sight. */
+.unplugged {
+  composes: cable;
+  transform: translateY(100vh);
+  transition: transform 0.4s 0.1s ease-in;
+}
+
+.unplugged .plug {
+  transform: translate(26px, 26px);
+  transition: transform 0.12s ease-out;
+}
+
+/* The cable comes up first, and then the plug goes into the port. */
+.pluggedIn {
+  composes: cable;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.pluggedIn .plug {
+  transition: transform 0.15s 0.45s ease-in;
+}

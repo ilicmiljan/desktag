@@ -1,0 +1,21 @@
+{/* Runs before the page appears, so that it never shows the other theme first. */}
+<script is:inline>
+  {
+    const systemIsDark = matchMedia('(prefers-color-scheme: dark)')
+    const applyTheme = () => {
+      let theme = systemIsDark.matches ? 'dark' : 'light'
+      try {
+        theme = localStorage.getItem('theme') ?? theme
+      } catch {
+        // The browser can block storage. The website then follows the system.
+      }
+      document.documentElement.dataset.theme = theme
+    }
+    applyTheme()
+    systemIsDark.addEventListener('change', applyTheme)
+    // Another tab can switch the theme too.
+    addEventListener('storage', applyTheme)
+    // The browser can keep the page as it was, and show it again when you go back.
+    addEventListener('pageshow', applyTheme)
+  }
+</script>

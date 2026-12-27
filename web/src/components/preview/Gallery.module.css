@@ -1,0 +1,21 @@
+.section {
+  margin-bottom: 30px;
+}
+
+.title {
+  margin-bottom: 12px;
+  font-size: var(--subtitle-size);
+}
+
+.note {
+  margin-left: 6px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.cards {
+  display: grid;
+  row-gap: 20px;
+}

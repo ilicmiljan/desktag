@@ -1,0 +1,60 @@
+---
+title: Bluetooth
+description: Cómo cambiar el estado de un DeskTag por Bluetooth y responder cuando alguien lo toca.
+sidebar:
+  order: 2
+---
+
+import StatusTable from '../../../../components/StatusTable.astro'
+
+## Conectar
+
+El dispositivo aparece como **DeskTag**, a menos que cambies su nombre de Bluetooth. Tiene un servicio con dos características. Solo los ordenadores emparejados pueden usarlas.
+
+| Parte            | UUID                                   |
+| ---------------- | -------------------------------------- |
+| Servicio         | `9a8cf39e-4bf8-4df0-8717-86a5f671d1dc` |
+| Petición         | `cd10f021-c2d1-4903-960f-380affc56681` |
+| Pantalla visible | `7d6b1347-b2f7-491c-8b98-4373d7d29718` |
+
+El emparejamiento no pide ningún código, así que cualquier persona cercana puede emparejarse con el dispositivo. Si eso es un problema, añade una clave al firmware.
+
+## Cambiar tu estado
+
+Escribe un mensaje JSON de hasta 160 bytes en **Petición**.
+
+```json
+{ "screen": "lunch", "values": { "time": "13:30", "name": "Sam" } }
+```
+
+`screen` es uno de estos valores:
+
+<StatusTable />
+
+## Completar el texto pequeño
+
+Algunas pantallas necesitan `values`. Sin ellos, el dispositivo omite el texto pequeño.
+
+| Valor  | Dónde aparece                                                                                    |
+| ------ | ------------------------------------------------------------------------------------------------ |
+| `time` | Ya vuelvo, Almuerzo, Reunión, No disponible, Concentración y Ya me fui                           |
+| `date` | Fuera                                                                                            |
+| `name` | A quién preguntar, tras un toque en Ya vuelvo, Almuerzo, Reunión, Teletrabajo, Fuera o Ya me fui |
+
+Para escribir tu propio texto pequeño, envía `detail`:
+
+```json
+{ "screen": "lunch", "detail": "At the park" }
+```
+
+## Responder a un toque
+
+Suscríbete a **Pantalla visible** para saber qué muestra el dispositivo. Cuando alguien lo toca mientras muestra un estado como Libre o No disponible, **Pantalla visible** cambia a esto:
+
+```json
+{ "screen": "knocked" }
+```
+
+Tienes 60 segundos para responder. Escribe un mensaje como `{ "screen": "coming" }` en **Petición**. También puedes responder con `five` o `sorry`. El dispositivo muestra la respuesta durante 5 segundos y después vuelve a tu estado.
+
+Una notificación puede cortarse a los 20 bytes, así que lee **Pantalla visible** después de cada una.

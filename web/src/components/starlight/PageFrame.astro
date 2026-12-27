@@ -1,0 +1,12 @@
+---
+import Default from '@astrojs/starlight/components/PageFrame.astro'
+import SiteFooter from '../SiteFooter.astro'
+---
+
+{/* Starlight's own frame, with the footer of the website below the page. */}
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+  <SiteFooter />
+</Default>

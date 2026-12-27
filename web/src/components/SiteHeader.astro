@@ -1,0 +1,104 @@
+---
+import { localize } from '../i18n/localize'
+import HeaderBar from './HeaderBar.astro'
+
+type Props = {
+  /** The top of the page continues behind the header, and has a light color in both themes. */
+  isOverHero?: boolean
+}
+
+const { isOverHero = false } = Astro.props
+const { texts } = localize(Astro)
+---
+
+<header class:list={['header', { overHero: isOverHero }]}>
+  <div class="content">
+    <HeaderBar>
+      <button type="button" class="menuButton" popovertarget="site-menu" aria-label={texts.navigation.menu}>
+        <svg class="menuIcon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 5h20M2 12h20M2 19h20"></path>
+        </svg>
+      </button>
+    </HeaderBar>
+  </div>
+</header>
+
+<script>
+  /** Scrolled this far, content reaches the header. */
+  const RAISE_AFTER = 80
+  /** Has the menu button. The same width is in the CSS, and Starlight shows its menu button there too. */
+  const NARROW = '(width < 50rem)'
+
+  const header = document.querySelector('header')
+  const menu = document.getElementById('site-menu')
+
+  const updateHeader = () => header?.classList.toggle('raised', window.scrollY > RAISE_AFTER)
+  window.addEventListener('scroll', updateHeader, { passive: true })
+  updateHeader()
+
+  // A wider window shows the menu in the header, so it can't stay open as a popover.
+  window.matchMedia(NARROW).addEventListener('change', () => menu?.hidePopover())
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--background);
+  }
+
+  .overHero {
+    position: fixed;
+    inset: 0 0 auto;
+  }
+
+  .overHero:not(.raised) {
+    background: transparent;
+    color: var(--text-on-color);
+  }
+
+  /* Without a script it can't change its colors, so it stays on the hero. */
+  @media (scripting: none) {
+    .overHero {
+      position: absolute;
+    }
+  }
+
+  .raised {
+    background: var(--surface);
+    box-shadow: var(--shadow-small);
+  }
+
+  .content {
+    max-width: var(--page-width);
+    height: var(--header-height);
+    margin: 0 auto;
+    padding: 0 var(--page-gutter);
+  }
+
+  .menuButton {
+    display: none;
+  }
+
+  @media (width < 50rem) {
+    .menuButton {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      /* Lines the icon up with the edge of the page. */
+      margin-right: -11px;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    .menuIcon {
+      width: 24px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+  }
+</style>

@@ -1,0 +1,218 @@
+{
+  "navigation": {
+    "main": "Website",
+    "footer": "Footer",
+    "menu": "Menu",
+    "language": "Language",
+    "theme": "Switch between light and dark",
+    "preview": "Preview",
+    "build": "Build one",
+    "docs": "Docs",
+    "boards": "Boards",
+    "sourceCode": "Source code",
+    "license": "Open source under the MIT license.",
+    "donate": "Buy me a coffee"
+  },
+  "landing": {
+    "page": {
+      "title": "DeskTag: an open source status display for your desk",
+      "description": "DeskTag is an open source desk display that shows your colleagues whether you are free to talk. Get a board, flash it and make it yours."
+    },
+    "hero": {
+      "title": "Put your mood on your desk",
+      "intro": "DeskTag is a little open source display that tells colleagues if you’re free, busy or out for lunch. Get a board, flash it and",
+      "makeItYours": "make it yours",
+      "build": "Build one",
+      "preview": "Preview every screen",
+      "status": "Status on the tags"
+    },
+    "colors": {
+      "title": "Green means I’m free",
+      "intro": "DeskTag has {{number}} statuses in four colors, so colleagues know whether to stop by or come back later."
+    },
+    "build": {
+      "title": "Build one",
+      "intro": "DeskTag runs on two ready-made boards from Waveshare, so there is no soldering.",
+      "guide": "Read the build guide"
+    },
+    "bluetooth": {
+      "title": "Set your status over Bluetooth",
+      "intro": "Any script or app can set the status by sending the tag a short JSON message.",
+      "docs": "Read the Bluetooth docs"
+    },
+    "contribute": {
+      "title": "Change it, and share what you change",
+      "intro": "Contributions are welcome, from new screens and languages to support for other boards.",
+      "guide": "Read the customization guide",
+      "sourceCode": "View the source code"
+    }
+  },
+  "preview": {
+    "page": {
+      "title": "DeskTag preview",
+      "description": "Preview every screen DeskTag can show, on each board and in each look.",
+      "noScript": "Turn on JavaScript to use the DeskTag preview."
+    },
+    "title": "Preview",
+    "intro": "Pick a screen to preview it on the tag.",
+    "board": "Board",
+    "orientation": "Orientation",
+    "upright": "Upright",
+    "sideways": "Sideways",
+    "look": "Look",
+    "looks": {
+      "character": "Character",
+      "face-only": "Face only",
+      "full-color": "Full color"
+    },
+    "framesPerSecond": "Frames per second",
+    "distance": "Viewing distance",
+    "closeUp": "Close up",
+    "atTheDesk": "At the desk",
+    "distanceHint": "About how big it looks from {{distance}}",
+    "shown": "The tag shows {{text}}",
+    "tap": "{{text}}, tap to see how it responds",
+    "hints": {
+      "tap": "Tap the tag to see how it responds.",
+      "responding": "Your status comes back in a few seconds.",
+      "response": "This screen appears after a tap, and then your status comes back."
+    },
+    "knock": {
+      "title": "On your computer: someone’s at your desk",
+      "ignore": "Ignore"
+    }
+  },
+  "docs": {
+    "statusTable": {
+      "screen": "Screen",
+      "headline": "Text on the tag"
+    }
+  },
+  "boards": {
+    "waffle": "1.64″ AMOLED",
+    "pancake": "1.46″ round LCD"
+  },
+  "sections": {
+    "yes": {
+      "title": "Yes, come over",
+      "note": "Green"
+    },
+    "soon": {
+      "title": "Briefly, or soon",
+      "note": "Amber"
+    },
+    "no": {
+      "title": "Not right now",
+      "note": "Red"
+    },
+    "away": {
+      "title": "Not here today",
+      "note": "Violet"
+    },
+    "tapAtDesk": {
+      "title": "Someone taps while you’re at your desk",
+      "note": "You reply from your computer"
+    },
+    "tapWhileAway": {
+      "title": "Someone taps while you’re away",
+      "note": "The tag replies for you"
+    }
+  },
+  "screens": {
+    "free": {
+      "headline": "Free",
+      "detail": "Come say hi",
+      "trigger": "You have time to talk"
+    },
+    "coffee": {
+      "headline": "Coffee?",
+      "detail": "I need a break",
+      "trigger": "You’d like some company"
+    },
+    "quick": {
+      "headline": "Be quick",
+      "detail": "2 minutes is fine",
+      "trigger": "You have a minute or two"
+    },
+    "brb": {
+      "headline": "BRB",
+      "detail": "Back at 14:30",
+      "trigger": "You’re away for a moment"
+    },
+    "lunch": {
+      "headline": "Lunch",
+      "detail": "Back at 13:30",
+      "trigger": "You’re out for lunch"
+    },
+    "meeting": {
+      "headline": "Meeting",
+      "detail": "Until 15:30",
+      "trigger": "You’re in a meeting"
+    },
+    "busy": {
+      "headline": "Busy",
+      "detail": "Free at 15:00",
+      "trigger": "You’re in the middle of something"
+    },
+    "focus": {
+      "headline": "Focus",
+      "detail": "Until 16:00",
+      "trigger": "You want quiet until a certain time"
+    },
+    "call": {
+      "headline": "On a call",
+      "detail": "Mic is live",
+      "trigger": "You’re talking to someone else"
+    },
+    "deadline": {
+      "headline": "Deadline",
+      "detail": "Message me instead",
+      "trigger": "You’re short on time"
+    },
+    "wfh": {
+      "headline": "WFH",
+      "detail": "Online, message me",
+      "trigger": "You’re working from home"
+    },
+    "ooto": {
+      "headline": "OOTO",
+      "detail": "Back Mon 4 Jan",
+      "trigger": "You’re off for a few days"
+    },
+    "gone": {
+      "headline": "Gone home",
+      "detail": "Back at 9:00",
+      "trigger": "You’re done for today"
+    },
+    "knocked": {
+      "headline": "Knocked!",
+      "detail": "Let me check",
+      "trigger": "First response, in your status color"
+    },
+    "coming": {
+      "headline": "Coming!",
+      "detail": "One second",
+      "trigger": "You can talk now"
+    },
+    "five": {
+      "headline": "5 minutes",
+      "detail": "Then I’m free",
+      "trigger": "You need a few minutes"
+    },
+    "sorry": {
+      "headline": "Not now",
+      "detail": "Sorry, I’ll find you",
+      "trigger": "You can’t talk now"
+    },
+    "urgent": {
+      "headline": "Urgent?",
+      "detail": "Ask Sam instead",
+      "trigger": "When you’re not here today"
+    },
+    "urgentSoon": {
+      "headline": "Urgent?",
+      "detail": "Ask Sam instead",
+      "trigger": "When you’ll be back soon"
+    }
+  }
+}

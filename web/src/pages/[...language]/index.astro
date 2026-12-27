@@ -1,0 +1,53 @@
+---
+import BluetoothExample from '../../components/landing/BluetoothExample.astro'
+import Build from '../../components/landing/Build.astro'
+import ColorGuide from '../../components/landing/ColorGuide.astro'
+import Contribute from '../../components/landing/Contribute.astro'
+import { Hero } from '../../components/landing/Hero'
+import SiteFooter from '../../components/SiteFooter.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import { getLanguagePaths } from '../../i18n/languages'
+import { localize } from '../../i18n/localize'
+import Layout from '../../layouts/Layout.astro'
+
+export const getStaticPaths = getLanguagePaths
+
+const { texts, linkTo } = localize(Astro)
+---
+
+<Layout {...texts.landing.page}>
+  <SiteHeader isOverHero />
+  <main>
+    <Hero
+      texts={texts.landing.hero}
+      screens={texts.screens}
+      previewHref={linkTo('preview')}
+      customizeHref={linkTo('docs/customize')}
+      client:load
+    />
+    <div class="sections">
+      <ColorGuide />
+      <Build />
+      <BluetoothExample />
+      <Contribute />
+    </div>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  .sections {
+    display: grid;
+    gap: 104px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 96px var(--page-gutter) 120px;
+  }
+
+  @media (max-width: 760px) {
+    .sections {
+      gap: 72px;
+      padding: 64px var(--page-gutter) 80px;
+    }
+  }
+</style>
