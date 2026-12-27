@@ -13,9 +13,14 @@
     "license": "Código abierto bajo la licencia MIT.",
     "donate": "Invítame a un café"
   },
+  "shareImage": "Cuatro DeskTags con los estados Free, Lunch, Busy y OOTO",
+  "notFound": {
+    "message": "Esta página no existe.",
+    "link": "Ir a la página de inicio"
+  },
   "landing": {
     "page": {
-      "title": "DeskTag: una pantalla de estado de código abierto para tu escritorio",
+      "title": "DeskTag: Pantalla de Estado de Código Abierto para Tu Escritorio",
       "description": "DeskTag es una pantalla de código abierto para el escritorio que muestra a tus colegas si puedes hablar. Consigue una placa, instala el firmware y hazlo tuyo."
     },
     "hero": {
@@ -49,8 +54,8 @@
   },
   "preview": {
     "page": {
-      "title": "Vista previa de DeskTag",
-      "description": "Mira todas las pantallas de DeskTag, en cada placa y con cada estilo.",
+      "title": "Vista Previa de Todas las Pantallas | DeskTag",
+      "description": "Mira todas las pantallas de DeskTag, como Libre, Reunión o Almuerzo. Elige una placa y un estilo, y toca el dispositivo para ver cómo responde.",
       "noScript": "Activa JavaScript para ver esta página."
     },
     "title": "Vista previa",

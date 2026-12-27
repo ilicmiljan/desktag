@@ -13,9 +13,14 @@
     "license": "Open source under the MIT license.",
     "donate": "Buy me a coffee"
   },
+  "shareImage": "Four DeskTags with the statuses Free, Lunch, Busy and OOTO",
+  "notFound": {
+    "message": "This page does not exist.",
+    "link": "Go to the start page"
+  },
   "landing": {
     "page": {
-      "title": "DeskTag: an open source status display for your desk",
+      "title": "DeskTag: An Open Source Status Display for Your Desk",
       "description": "DeskTag is an open source desk display that shows your colleagues whether you are free to talk. Get a board, flash it and make it yours."
     },
     "hero": {
@@ -49,8 +54,8 @@
   },
   "preview": {
     "page": {
-      "title": "DeskTag preview",
-      "description": "Preview every screen DeskTag can show, on each board and in each look.",
+      "title": "Preview of Every Status Screen | DeskTag",
+      "description": "See every screen that DeskTag can show, such as Free, Busy, Focus and Lunch. Choose a board and a look, and tap the tag to see how it responds.",
       "noScript": "Turn on JavaScript to use the DeskTag preview."
     },
     "title": "Preview",
