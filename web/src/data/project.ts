@@ -1,5 +1,5 @@
 /** Address of the website, for search engines and for links that people share. */
-export const SITE_URL = 'https://desktag.vercel.app'
+export const SITE_URL = 'https://www.desktag.dev'
 
 /** Whether search engines may show the website in their results. */
 export const ALLOW_INDEXING: boolean = false
