@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { IS_INDEXED, SITE_URL } from './data/project'
+import { ALLOW_INDEXING, SITE_URL } from './data/project'
 
 // These tests read the finished pages in `dist`, which `npm test` builds first.
 
@@ -118,10 +118,10 @@ describe('[Integration] search engines', () => {
     expect(JSON.parse(data)).toMatchObject({ '@type': 'WebSite', name: 'DeskTag', url: `${SITE_URL}/` })
   })
 
-  it('leave out every page while the website is not indexed', () => {
+  it('leave out every page while indexing is not allowed', () => {
     const indexedPages = CONTENT_PAGES.filter(({ page }) => getMeta(page, 'robots') !== 'noindex')
 
-    expect(indexedPages).toHaveLength(IS_INDEXED ? CONTENT_PAGES.length : 0)
+    expect(indexedPages).toHaveLength(ALLOW_INDEXING ? CONTENT_PAGES.length : 0)
   })
 
   it('leave out the page for wrong addresses', () => {

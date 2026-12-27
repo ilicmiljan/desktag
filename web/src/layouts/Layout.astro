@@ -8,11 +8,11 @@ import { listSharedHeadTags } from './sharedHeadTags'
 type Props = {
   title: string
   description: string
-  /** Set it to false for a page that search engines should leave out. */
-  isIndexed?: boolean
+  /** Whether search engines may show the page in their results. */
+  allowIndexing?: boolean
 }
 
-const { title, description, isIndexed = true } = Astro.props
+const { title, description, allowIndexing = true } = Astro.props
 const { language, texts, linkToLanguage } = localize(Astro)
 const address = new URL(Astro.url.pathname, Astro.site)
 ---
@@ -26,10 +26,10 @@ const address = new URL(Astro.url.pathname, Astro.site)
     <title>{title}</title>
     <ThemeProvider />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
-    {listSharedHeadTags(texts.shareImage, isIndexed).map(({ tag: Tag, attrs }) => (
+    {listSharedHeadTags(texts.shareImage, allowIndexing).map(({ tag: Tag, attrs }) => (
       <Tag {...attrs} />
     ))}
-    {isIndexed && (
+    {allowIndexing && (
       <>
         <link rel="canonical" href={address} />
         {LANGUAGES.map(({ lang }) => (

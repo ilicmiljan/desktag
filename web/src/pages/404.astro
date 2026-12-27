@@ -7,7 +7,7 @@ import Layout from '../layouts/Layout.astro'
 ---
 
 {/* The host shows this page for every wrong address, so it has all languages. */}
-<Layout title="Page Not Found | DeskTag" description={TEXTS.en.notFound.message} isIndexed={false}>
+<Layout title="Page Not Found | DeskTag" description={TEXTS.en.notFound.message} allowIndexing={false}>
   <main>
     <Logo />
     <h1>404</h1>

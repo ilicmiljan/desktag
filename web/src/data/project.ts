@@ -1,8 +1,8 @@
 /** Address of the website, for search engines and for links that people share. */
 export const SITE_URL = 'https://desktag.vercel.app'
 
-/** Search engines leave out the whole website while this is false. */
-export const IS_INDEXED: boolean = false
+/** Whether search engines may show the website in their results. */
+export const ALLOW_INDEXING: boolean = false
 
 // The website leaves out these links while they are undefined.
 
