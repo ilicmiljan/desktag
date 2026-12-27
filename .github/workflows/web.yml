@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths: ['web/**', '.github/workflows/web.yml']
+  # On every pull request, because main only accepts one when these checks pass.
   pull_request:
-    paths: ['web/**', '.github/workflows/web.yml']
   workflow_dispatch:
 
 permissions:
