@@ -1,5 +1,8 @@
-/** Address of the website. Search engines get a sitemap and the addresses of all languages once it is set. */
-export const SITE_URL: string | undefined = 'https://desktag.vercel.app'
+/** Address of the website, for search engines and for links that people share. */
+export const SITE_URL = 'https://desktag.vercel.app'
+
+/** Whether search engines may show the website in their results. */
+export const ALLOW_INDEXING: boolean = false
 
 // The website leaves out these links while they are undefined.
 
