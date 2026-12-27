@@ -1,0 +1,86 @@
+---
+import { GROUPS, type GroupId } from '../../data/groups'
+import { localize } from '../../i18n/localize'
+import { fill } from '../../i18n/texts'
+import { STATUSES } from '../../screens'
+import type { ScreenId } from '../../screens/screen'
+import { TagCanvas } from '../TagCanvas'
+import Section from './Section.astro'
+
+const EXAMPLES: Record<GroupId, ScreenId> = { yes: 'coffee', soon: 'quick', no: 'focus', away: 'wfh' }
+
+const { texts } = localize(Astro)
+const { title, intro } = texts.landing.colors
+const listStatuses = (group: GroupId) =>
+  STATUSES.filter(({ groupId }) => groupId === group)
+    .map(({ id }) => texts.screens[id].headline)
+    .join(', ')
+---
+
+<Section id="colors" title={title} intro={fill(intro, { number: STATUSES.length })}>
+  <ul>
+    {GROUPS.map(({ id }) => (
+      <li>
+        <TagCanvas
+          screenId={EXAMPLES[id]}
+          text={texts.screens[EXAMPLES[id]]}
+          view={{ board: 'waffle', upright: false, look: 'full-color' }}
+          width={152}
+          client:visible={{ rootMargin: '300px' }}
+        />
+        <div>
+          <h3>{texts.sections[id].title}</h3>
+          <p>
+            {texts.sections[id].note}: {listStatuses(id)}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    border-radius: var(--radius-large);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  p {
+    margin-top: 4px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 900px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    ul {
+      gap: 16px;
+    }
+
+    li {
+      gap: 16px;
+      padding: 14px;
+    }
+
+    p {
+      /* Only long words, which don't fit next to the tag. */
+      hyphens: auto;
+      hyphenate-limit-chars: 12;
+    }
+  }
+</style>

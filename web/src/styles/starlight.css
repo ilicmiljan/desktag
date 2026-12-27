@@ -1,0 +1,47 @@
+@import './base.css';
+
+/* Gives the docs the look of the other pages, through Starlight's own settings. */
+:root {
+  /* The docs use the full width of the window. */
+  --page-width: 100%;
+
+  --sl-font: 'Hanken Grotesk Variable';
+  --sl-line-height: 1.5;
+  --sl-line-height-headings: 1.15;
+  --sl-text-h1: var(--title-size);
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: var(--subtitle-size);
+
+  --sl-nav-height: var(--header-height);
+  --sl-nav-pad-x: var(--page-gutter);
+  --sl-nav-pad-y: 0px;
+  --sl-content-pad-x: var(--page-gutter);
+  /* Lines the menu up with the logo. Its links have this much space inside. */
+  --sl-sidebar-pad-x: calc(var(--page-gutter) - 0.5rem);
+
+  --sl-color-white: var(--text);
+  --sl-color-gray-1: var(--text);
+  --sl-color-gray-2: var(--text);
+  --sl-color-gray-3: var(--text-muted);
+  --sl-color-gray-4: var(--text-muted);
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--surface);
+  --sl-color-gray-7: var(--surface);
+  --sl-color-black: var(--background);
+  --sl-color-accent-low: var(--surface);
+  --sl-color-accent: var(--text);
+  --sl-color-accent-high: var(--text);
+
+  --sl-color-bg-nav: var(--background);
+  --sl-color-bg-sidebar: var(--background);
+  --sl-color-bg-inline-code: var(--stage);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline-shade: var(--border);
+  --sl-shadow-md: var(--shadow);
+}
+
+body {
+  /* Starlight makes text thinner on a Mac. */
+  -webkit-font-smoothing: auto;
+}

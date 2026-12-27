@@ -1,0 +1,26 @@
+---
+import { localize } from '../i18n/localize'
+import { STATUSES } from '../screens'
+
+const { texts } = localize(Astro)
+const { screen, headline } = texts.docs.statusTable
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>{screen}</th>
+      <th>{headline}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {STATUSES.map(({ id }) => (
+      <tr>
+        <td>
+          <code>{id}</code>
+        </td>
+        <td>{texts.screens[id].headline}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

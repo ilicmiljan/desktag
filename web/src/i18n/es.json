@@ -1,0 +1,218 @@
+{
+  "navigation": {
+    "main": "Sitio web",
+    "footer": "Pie de página",
+    "menu": "Menú",
+    "language": "Idioma",
+    "theme": "Cambiar entre claro y oscuro",
+    "preview": "Vista previa",
+    "build": "Construye uno",
+    "docs": "Documentación",
+    "boards": "Placas",
+    "sourceCode": "Código fuente",
+    "license": "Código abierto bajo la licencia MIT.",
+    "donate": "Invítame a un café"
+  },
+  "landing": {
+    "page": {
+      "title": "DeskTag: una pantalla de estado de código abierto para tu escritorio",
+      "description": "DeskTag es una pantalla de código abierto para el escritorio que muestra a tus colegas si puedes hablar. Consigue una placa, instala el firmware y hazlo tuyo."
+    },
+    "hero": {
+      "title": "Pon tu humor sobre la mesa",
+      "intro": "DeskTag es una pequeña pantalla de código abierto que muestra a tus colegas si estás libre, si no puedes atender o si has salido a comer. Consigue una placa, instala el firmware y",
+      "makeItYours": "hazlo tuyo",
+      "build": "Construye uno",
+      "preview": "Ver todas las pantallas",
+      "status": "Estado en los dispositivos"
+    },
+    "colors": {
+      "title": "Verde significa que estoy libre",
+      "intro": "DeskTag tiene {{number}} estados en cuatro colores, para que tus colegas sepan si pueden acercarse o si es mejor volver más tarde."
+    },
+    "build": {
+      "title": "Construye uno",
+      "intro": "DeskTag funciona en dos placas de Waveshare listas para usar, así que no hay que soldar nada.",
+      "guide": "Leer la guía de instalación"
+    },
+    "bluetooth": {
+      "title": "Cambia tu estado por Bluetooth",
+      "intro": "Cualquier script o aplicación puede cambiar el estado con un breve mensaje JSON.",
+      "docs": "Leer la documentación de Bluetooth"
+    },
+    "contribute": {
+      "title": "Modifícalo y comparte tus cambios",
+      "intro": "Las contribuciones son bienvenidas, desde nuevas pantallas e idiomas hasta la compatibilidad con otras placas.",
+      "guide": "Leer la guía de personalización",
+      "sourceCode": "Ver el código fuente"
+    }
+  },
+  "preview": {
+    "page": {
+      "title": "Vista previa de DeskTag",
+      "description": "Mira todas las pantallas de DeskTag, en cada placa y con cada estilo.",
+      "noScript": "Activa JavaScript para ver esta página."
+    },
+    "title": "Vista previa",
+    "intro": "Elige una pantalla para verla en el dispositivo.",
+    "board": "Placa",
+    "orientation": "Orientación",
+    "upright": "Vertical",
+    "sideways": "Horizontal",
+    "look": "Estilo",
+    "looks": {
+      "character": "Personaje",
+      "face-only": "Solo la cara",
+      "full-color": "A todo color"
+    },
+    "framesPerSecond": "Fotogramas por segundo",
+    "distance": "Distancia de visión",
+    "closeUp": "De cerca",
+    "atTheDesk": "Desde el escritorio",
+    "distanceHint": "Tamaño aproximado visto desde {{distance}}",
+    "shown": "El dispositivo muestra {{text}}",
+    "tap": "{{text}}, toca para ver cómo responde",
+    "hints": {
+      "tap": "Toca el dispositivo para ver cómo responde.",
+      "responding": "Tu estado vuelve en unos segundos.",
+      "response": "Esta pantalla aparece tras un toque y después vuelve tu estado."
+    },
+    "knock": {
+      "title": "En tu ordenador: hay alguien junto a tu escritorio",
+      "ignore": "Ignorar"
+    }
+  },
+  "docs": {
+    "statusTable": {
+      "screen": "Valor",
+      "headline": "Texto en el dispositivo"
+    }
+  },
+  "boards": {
+    "waffle": "AMOLED de 1,64″",
+    "pancake": "LCD redondo de 1,46″"
+  },
+  "sections": {
+    "yes": {
+      "title": "Sí, acércate",
+      "note": "Verde"
+    },
+    "soon": {
+      "title": "Un momento o dentro de poco",
+      "note": "Ámbar"
+    },
+    "no": {
+      "title": "Ahora mismo no",
+      "note": "Rojo"
+    },
+    "away": {
+      "title": "Hoy no estoy",
+      "note": "Violeta"
+    },
+    "tapAtDesk": {
+      "title": "Alguien toca el dispositivo mientras estás en tu escritorio",
+      "note": "Respondes desde tu ordenador"
+    },
+    "tapWhileAway": {
+      "title": "Alguien toca el dispositivo mientras no estás",
+      "note": "El dispositivo responde por ti"
+    }
+  },
+  "screens": {
+    "free": {
+      "headline": "Libre",
+      "detail": "Ven a saludar",
+      "trigger": "Tienes tiempo para hablar"
+    },
+    "coffee": {
+      "headline": "¿Un café?",
+      "detail": "Necesito un descanso",
+      "trigger": "Te apetece compañía"
+    },
+    "quick": {
+      "headline": "Sé breve",
+      "detail": "Con 2 minutos basta",
+      "trigger": "Tienes uno o dos minutos"
+    },
+    "brb": {
+      "headline": "Ya vuelvo",
+      "detail": "Vuelvo a las 14:30",
+      "trigger": "Te ausentas un momento"
+    },
+    "lunch": {
+      "headline": "Almuerzo",
+      "detail": "Vuelvo a las 13:30",
+      "trigger": "Has salido a almorzar"
+    },
+    "meeting": {
+      "headline": "Reunión",
+      "detail": "Hasta las 15:30",
+      "trigger": "Estás en una reunión"
+    },
+    "busy": {
+      "headline": "No disponible",
+      "detail": "Libre a las 15:00",
+      "trigger": "Estás en medio de algo"
+    },
+    "focus": {
+      "headline": "Concentración",
+      "detail": "Hasta las 16:00",
+      "trigger": "Quieres tranquilidad hasta cierta hora"
+    },
+    "call": {
+      "headline": "En llamada",
+      "detail": "Micrófono abierto",
+      "trigger": "Estás hablando con otra persona"
+    },
+    "deadline": {
+      "headline": "Fecha límite",
+      "detail": "Mejor escríbeme",
+      "trigger": "Vas con el tiempo justo"
+    },
+    "wfh": {
+      "headline": "Teletrabajo",
+      "detail": "En línea, escríbeme",
+      "trigger": "Trabajas desde casa"
+    },
+    "ooto": {
+      "headline": "Fuera",
+      "detail": "Vuelvo el 4 de enero",
+      "trigger": "No estarás durante unos días"
+    },
+    "gone": {
+      "headline": "Ya me fui",
+      "detail": "Vuelvo a las 9:00",
+      "trigger": "Has terminado por hoy"
+    },
+    "knocked": {
+      "headline": "¡Toc, toc!",
+      "detail": "Déjame ver",
+      "trigger": "Primera respuesta, en el color de tu estado"
+    },
+    "coming": {
+      "headline": "¡Ya voy!",
+      "detail": "Un segundo",
+      "trigger": "Puedes hablar ahora"
+    },
+    "five": {
+      "headline": "5 minutos",
+      "detail": "Luego estoy libre",
+      "trigger": "Necesitas unos minutos"
+    },
+    "sorry": {
+      "headline": "Ahora no",
+      "detail": "Perdón, luego te busco",
+      "trigger": "No puedes hablar ahora"
+    },
+    "urgent": {
+      "headline": "¿Es urgente?",
+      "detail": "Pregúntale a Sam",
+      "trigger": "Si hoy no estás"
+    },
+    "urgentSoon": {
+      "headline": "¿Es urgente?",
+      "detail": "Pregúntale a Sam",
+      "trigger": "Si vas a volver pronto"
+    }
+  }
+}

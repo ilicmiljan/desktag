@@ -1,0 +1,62 @@
+.stage {
+  composes: stage from '../Stage.module.css';
+  aspect-ratio: 1;
+  min-height: 290px;
+  max-height: 640px;
+}
+
+/* --distance-scale comes from the chosen viewing distance. */
+.slot {
+  transform: scale(var(--distance-scale));
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.tag {
+  composes: frame from '../FramedTag.module.css';
+  display: block;
+  border: 0;
+  transition: transform 0.12s;
+}
+
+.tag:not([aria-disabled='true']):active {
+  transform: scale(0.97);
+}
+
+.tag[aria-disabled='true'] {
+  cursor: default;
+}
+
+/* Keeps the focus ring the same size when the tag is scaled down. */
+.tag:focus-visible {
+  outline-width: calc(3px / var(--distance-scale));
+  outline-offset: calc(2px / var(--distance-scale));
+}
+
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* As high as the reply prompt, so that the tag keeps its size when it appears. */
+  min-height: 77px;
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-wrap: balance;
+}
+
+@media (max-width: 1000px) {
+  .stage {
+    max-height: 70vh;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

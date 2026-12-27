@@ -1,0 +1,59 @@
+@import '@fontsource-variable/fredoka';
+@import '@fontsource-variable/hanken-grotesk';
+
+:root {
+  color-scheme: light dark;
+
+  --background: light-dark(#e6eaec, #15181a);
+  --surface: light-dark(#f9fbfb, #20262a);
+  --stage: light-dark(#d3dade, #0d0f10);
+  --stage-light: light-dark(#e9eef0, #262d31);
+  --code: light-dark(#1b2023, #0b0d0e);
+  --code-text: #e4eaec;
+  --control: light-dark(#d3dade, #202528);
+  --control-selected: light-dark(#ffffff, #414b50);
+  --button: light-dark(#e3e8eb, #475157);
+  --border: light-dark(#bcc6cb, #343c41);
+  --text: light-dark(#12171a, #edf1f2);
+  --text-muted: light-dark(#4f5a61, #a3afb5);
+  /* On the colors of the tags, which are light in both themes. */
+  --text-on-color: #12171a;
+
+  --shadow-color: light-dark(rgb(24 38 46 / 0.2), rgb(0 0 0 / 0.55));
+  --shadow-small: 0 1px 2px var(--shadow-color), 0 3px 8px -3px var(--shadow-color);
+  --shadow: 0 1px 2px var(--shadow-color), 0 18px 36px -18px var(--shadow-color);
+  --shadow-inset: inset 0 1px 3px var(--shadow-color);
+
+  --title-size: clamp(1.75rem, 4vw, 2.25rem);
+  --subtitle-size: 1.1875rem;
+
+  --radius-large: 20px;
+  --radius: 10px;
+  --radius-small: 7px;
+
+  --page-width: 1180px;
+  --page-gutter: 28px;
+  --header-height: 64px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Paper is light in both themes. */
+@media print {
+  :root[data-theme] {
+    color-scheme: light;
+    --shadow: none;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --page-gutter: 20px;
+  }
+}

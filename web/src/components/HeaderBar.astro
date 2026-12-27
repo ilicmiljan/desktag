@@ -1,0 +1,105 @@
+---
+import { REPOSITORY_URL } from '../data/project'
+import { localize } from '../i18n/localize'
+import LanguagePicker from './LanguagePicker.astro'
+import Logo from './Logo.astro'
+import ThemeSwitch from './ThemeSwitch.astro'
+
+const { texts, linkTo } = localize(Astro)
+
+const links = [
+  { name: texts.navigation.preview, href: linkTo('preview') },
+  { name: texts.navigation.docs, href: linkTo('docs') },
+]
+---
+
+{/* What the headers of all pages have in common. The docs show it in Starlight's header. */}
+<div class="bar">
+  <div class="logo">
+    <Logo />
+  </div>
+  {/* A popover on narrow screens, and always visible on others. */}
+  <nav id="site-menu" class="menu" popover aria-label={texts.navigation.main}>
+    {links.map(({ name, href }) => (
+      <a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>
+        {name}
+      </a>
+    ))}
+    {REPOSITORY_URL && <a href={REPOSITORY_URL}>{texts.navigation.sourceCode}</a>}
+  </nav>
+  <LanguagePicker />
+  <ThemeSwitch />
+  <slot />
+</div>
+
+<style>
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 100%;
+  }
+
+  .bar :global(:focus-visible) {
+    outline-color: currentColor;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .menu a {
+    padding: 6px 0;
+    color: inherit;
+    font-weight: 550;
+    text-decoration: none;
+  }
+
+  .menu a:hover,
+  .menu a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  @media (width < 50rem) {
+    .bar {
+      gap: 16px;
+    }
+
+    .menu:popover-open {
+      position: fixed;
+      inset: var(--header-height) 0 auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      width: auto;
+      height: auto;
+      padding: 12px var(--page-gutter) 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+
+    .menu:not(:popover-open) {
+      display: none;
+    }
+
+    .menu a {
+      padding: 10px 0;
+      font-size: 1.125rem;
+    }
+  }
+</style>

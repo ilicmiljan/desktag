@@ -1,0 +1,61 @@
+---
+import { localize } from '../../i18n/localize'
+import { ButtonLink } from '../ButtonLink'
+import { FramedTag } from '../FramedTag'
+import stage from '../Stage.module.css'
+import Section from './Section.astro'
+
+const { texts, linkTo } = localize(Astro)
+const { title, intro, docs } = texts.landing.bluetooth
+
+const MESSAGE = JSON.stringify({ screen: 'lunch', values: { time: '13:30' } }, null, 2)
+---
+
+<Section id="bluetooth" title={title} intro={intro}>
+  <div class="example">
+    <pre><code>{MESSAGE}</code></pre>
+    <div class:list={[stage.stage, 'tag']}>
+      <FramedTag
+        screenId="lunch"
+        text={texts.screens.lunch}
+        view={{ board: 'pancake', upright: true, look: 'full-color' }}
+        width={220}
+        frameWidth={7}
+        client:visible={{ rootMargin: '300px' }}
+      />
+    </div>
+  </div>
+  <ButtonLink href={linkTo('docs/bluetooth')} variant="secondary">
+    {docs}
+  </ButtonLink>
+</Section>
+
+<style>
+  .example {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  pre {
+    align-content: center;
+    padding: 28px 32px;
+    border-radius: var(--radius-large);
+    background: var(--code);
+    box-shadow: var(--shadow);
+    color: var(--code-text);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .tag {
+    padding: 32px 0 40px;
+  }
+
+  @media (max-width: 760px) {
+    .example {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,100 @@
+---
+import { LANGUAGES } from '../i18n/languages'
+import { localize } from '../i18n/localize'
+
+const { language, texts, linkToLanguage } = localize(Astro)
+---
+
+{/* Shows the current language and opens a list with links to the same page in the others. */}
+<button
+  type="button"
+  class="button"
+  popovertarget="language-list"
+  aria-label={`${texts.navigation.language}: ${language.label}`}
+>
+  {language.label}
+  <svg class="arrow" viewBox="0 0 10 6" aria-hidden="true">
+    <path d="M1 1l4 4 4-4"></path>
+  </svg>
+</button>
+<ul id="language-list" class="list" popover>
+  {LANGUAGES.map(({ lang, label }) => (
+    <li>
+      <a
+        href={linkToLanguage(lang)}
+        hreflang={lang}
+        lang={lang}
+        aria-current={lang === language.lang ? 'true' : undefined}
+      >
+        {label}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .button {
+    anchor-name: --language-picker;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font-weight: 550;
+  }
+
+  .arrow {
+    width: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .list {
+    /* Below the button, with their right edges in line. */
+    position-anchor: --language-picker;
+    position-area: bottom span-left;
+    margin-top: 8px;
+    min-width: 168px;
+    padding: 6px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-small), var(--shadow);
+    color: var(--text);
+    list-style: none;
+  }
+
+  /* Browsers from before 2026 can't place it at the button. */
+  @supports not (position-area: bottom) {
+    .list {
+      inset: var(--header-height) var(--page-gutter) auto auto;
+    }
+  }
+
+  .list a {
+    display: block;
+    padding: 9px 12px;
+    border-radius: var(--radius-small);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .list a:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .list a[aria-current] {
+    font-weight: 600;
+  }
+
+  .list a[aria-current]::after {
+    float: right;
+    content: '✓' / '';
+  }
+</style>

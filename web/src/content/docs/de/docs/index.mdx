@@ -1,0 +1,85 @@
+---
+title: Bauen und flashen
+description: So flashst du die DeskTag-Firmware auf dein Board und änderst ihre Einstellungen.
+sidebar:
+  order: 1
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components'
+
+## Board besorgen
+
+DeskTag läuft auf zwei fertigen Boards mit Touchscreen, Bluetooth und USB-C.
+
+| Name    | Board                                                                                                    |
+| ------- | -------------------------------------------------------------------------------------------------------- |
+| Waffle  | [Waveshare ESP32-S3-Touch-AMOLED-1.64](https://www.waveshare.com/product/esp32-s3-touch-amoled-1.64.htm) |
+| Pancake | [Waveshare ESP32-S3-Touch-LCD-1.46](https://www.waveshare.com/esp32-s3-touch-lcd-1.46b.htm)              |
+
+Wähle bei Pancake die Version mit Schutzglas, im Shop „with protective cover glass“.
+
+## ESP-IDF installieren
+
+Mit ESP-IDF wird die Firmware gebaut und geflasht. Installiere Version 6.1.1 oder neuer nach der [Anleitung von Espressif](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/).
+
+## Code herunterladen
+
+Lade den Quellcode von DeskTag herunter und entpacke ihn. Die Firmware liegt darin im Ordner `firmware`.
+
+## Board flashen
+
+Verbinde das Board über USB-C. Öffne das ESP-IDF-Terminal im Ordner `firmware` und führe den Befehl für dein Board aus. Er baut die Firmware, flasht sie und zeigt das Log.
+
+<Tabs syncKey="board">
+<TabItem label="Waffle">
+
+Waffle gibt es in zwei Revisionen, die unterschiedlich verdrahtet sind, und die Firmware ist auf V1.1 eingestellt. Wenn du ein V1 hast, ändere **Board revision** in den Einstellungen, bevor du es flashst. V1 ist oben auf dem Board aufgedruckt, V1.1 auf der rechten Seite in der Nähe der Stiftleisten.
+
+```sh
+idf.py --preset waffle flash monitor
+```
+
+</TabItem>
+<TabItem label="Pancake">
+
+```sh
+idf.py --preset pancake flash monitor
+```
+
+</TabItem>
+</Tabs>
+
+Wenn mehrere Boards angeschlossen sind, ergänze `-p` und den seriellen Port. Mit Strg+] beendest du das Log.
+
+## Einstellungen ändern
+
+Dieser Befehl öffnet das englische Einstellungsmenü. Alles Wichtige steht unter **DeskTag**. Flashe das Board danach noch einmal.
+
+<Tabs syncKey="board">
+<TabItem label="Waffle">
+
+```sh
+idf.py --preset waffle menuconfig
+```
+
+</TabItem>
+<TabItem label="Pancake">
+
+```sh
+idf.py --preset pancake menuconfig
+```
+
+</TabItem>
+</Tabs>
+
+| Einstellung                         | Auswahl                           | Standard |
+| ----------------------------------- | --------------------------------- | -------- |
+| Bluetooth name                      | Bis zu 29 Zeichen                 | DeskTag  |
+| Language                            | Englisch, Deutsch oder Spanisch   | Englisch |
+| Look                                | Figur, nur Gesicht oder Vollfarbe | Figur    |
+| How far the tag is turned clockwise | Aufrecht, 90, 180 oder 270 Grad   | Aufrecht |
+| Highest number of frames per second | 1 bis 60                          | 30       |
+| Brightness in percent               | 1 bis 100                         | 80       |
+| Board revision                      | V1 oder V1.1, nur für Waffle      | V1.1     |
+
+Die Einstellungen liegen im Ordner `build` und gehen verloren, wenn du ihn löschst. Um eine Einstellung zu behalten, trage sie in `sdkconfig.defaults` ein, zum Beispiel `CONFIG_DESKTAG_ROTATION_HALF=y`. Die Namen stehen in `main/Kconfig.projbuild`.

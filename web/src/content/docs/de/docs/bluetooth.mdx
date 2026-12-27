@@ -1,0 +1,60 @@
+---
+title: Bluetooth
+description: So stellst du den Status eines DeskTag per Bluetooth ein und antwortest, wenn jemand darauf tippt.
+sidebar:
+  order: 2
+---
+
+import StatusTable from '../../../../components/StatusTable.astro'
+
+## Verbinden
+
+Das Gerät ist als **DeskTag** sichtbar, solange du den Bluetooth-Namen nicht änderst. Es hat einen Service mit zwei Characteristics. Nur gekoppelte Computer können sie nutzen.
+
+| Teil              | UUID                                   |
+| ----------------- | -------------------------------------- |
+| Service           | `9a8cf39e-4bf8-4df0-8717-86a5f671d1dc` |
+| Anfrage           | `cd10f021-c2d1-4903-960f-380affc56681` |
+| Sichtbare Anzeige | `7d6b1347-b2f7-491c-8b98-4373d7d29718` |
+
+Das Koppeln braucht keinen Code, also kann sich jeder in der Nähe mit dem Gerät koppeln. Wenn das ein Problem ist, ergänze in der Firmware einen Passkey.
+
+## Status einstellen
+
+Schreibe eine JSON-Nachricht mit höchstens 160 Bytes in **Anfrage**.
+
+```json
+{ "screen": "lunch", "values": { "time": "13:30", "name": "Sam" } }
+```
+
+`screen` ist einer dieser Werte:
+
+<StatusTable />
+
+## Den kleinen Text ausfüllen
+
+Einige Anzeigen brauchen `values`. Ohne sie lässt das Gerät den kleinen Text weg.
+
+| Wert   | Wo er erscheint                                                                                                                   |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `time` | Gleich da, Mittagspause, Besprechung, Beschäftigt, Fokuszeit und Feierabend                                                       |
+| `date` | Abwesend                                                                                                                          |
+| `name` | Wen man stattdessen fragen kann, nach dem Antippen bei Gleich da, Mittagspause, Besprechung, Homeoffice, Abwesend oder Feierabend |
+
+Für einen eigenen kleinen Text sende `detail`:
+
+```json
+{ "screen": "lunch", "detail": "At the park" }
+```
+
+## Auf ein Antippen antworten
+
+Abonniere **Sichtbare Anzeige**, um zu wissen, was das Gerät zeigt. Wenn jemand bei einem Status wie Frei oder Beschäftigt auf das Gerät tippt, steht dort:
+
+```json
+{ "screen": "knocked" }
+```
+
+Du hast 60 Sekunden Zeit für eine Antwort. Schreibe eine Nachricht wie `{ "screen": "coming" }` in **Anfrage**. Du kannst auch mit `five` oder `sorry` antworten. Das Gerät zeigt die Antwort 5 Sekunden lang und danach wieder deinen Status.
+
+Eine Benachrichtigung kann nach 20 Bytes abgeschnitten sein. Lies deshalb **Sichtbare Anzeige** nach jeder Benachrichtigung aus.

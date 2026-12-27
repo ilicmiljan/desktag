@@ -1,0 +1,62 @@
+.page {
+  display: grid;
+  grid-template-columns: 520px minmax(0, 1fr);
+  gap: 48px;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+
+.previewColumn {
+  position: sticky;
+  top: var(--header-height);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: calc(100vh - var(--header-height));
+  /* The space at the sides leaves room for shadows and focus rings. */
+  margin: 0 -20px;
+  padding: 28px 20px 20px;
+  overflow-y: auto;
+}
+
+.galleryColumn {
+  padding: 36px 0 64px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.intro {
+  color: var(--text-muted);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Lets the stage shrink in a short window. */
+  min-height: 0;
+}
+
+@media (max-width: 1000px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .previewColumn {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .galleryColumn {
+    padding: 20px 0 48px;
+  }
+}

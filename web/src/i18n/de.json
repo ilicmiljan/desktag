@@ -1,0 +1,218 @@
+{
+  "navigation": {
+    "main": "Website",
+    "footer": "Fußzeile",
+    "menu": "Menü",
+    "language": "Sprache",
+    "theme": "Zwischen Hell und Dunkel wechseln",
+    "preview": "Vorschau",
+    "build": "Bau dir eins",
+    "docs": "Doku",
+    "boards": "Boards",
+    "sourceCode": "Quellcode",
+    "license": "Open Source unter der MIT-Lizenz.",
+    "donate": "Spendier mir einen Kaffee"
+  },
+  "landing": {
+    "page": {
+      "title": "DeskTag: ein Open-Source-Statusdisplay für deinen Schreibtisch",
+      "description": "DeskTag ist ein Open-Source-Display für den Schreibtisch, das deinem Team zeigt, ob du Zeit hast. Hol dir ein Board, flashe es und mach es zu deinem."
+    },
+    "hero": {
+      "title": "Stell deine Laune auf den Schreibtisch",
+      "intro": "DeskTag ist ein kleines Open-Source-Display, das deinem Team zeigt, ob du Zeit hast, beschäftigt bist oder gerade Mittagspause machst. Hol dir ein Board, flashe es und",
+      "makeItYours": "mach es zu deinem",
+      "build": "Bau dir eins",
+      "preview": "Zur Vorschau",
+      "status": "Status auf den Geräten"
+    },
+    "colors": {
+      "title": "Grün heißt: Ich habe Zeit",
+      "intro": "DeskTag kennt {{number}} Status in vier Farben. So weiß dein Team, ob es gleich vorbeikommen kann oder besser später wiederkommt."
+    },
+    "build": {
+      "title": "Bau dir eins",
+      "intro": "DeskTag läuft auf zwei fertigen Boards von Waveshare, du musst also nichts löten.",
+      "guide": "Zur Bauanleitung"
+    },
+    "bluetooth": {
+      "title": "Stell deinen Status per Bluetooth ein",
+      "intro": "Jedes Skript und jede App kann den Status mit einer kurzen JSON-Nachricht ändern.",
+      "docs": "Zur Bluetooth-Doku"
+    },
+    "contribute": {
+      "title": "Ändere es und teile deine Änderungen",
+      "intro": "Beiträge sind willkommen, von neuen Statusanzeigen und Sprachen bis zur Unterstützung weiterer Boards.",
+      "guide": "Anleitung zum Anpassen",
+      "sourceCode": "Quellcode ansehen"
+    }
+  },
+  "preview": {
+    "page": {
+      "title": "DeskTag-Vorschau",
+      "description": "Sieh dir jede Anzeige von DeskTag an, auf jedem Board und in jedem Stil.",
+      "noScript": "Schalte JavaScript ein, um diese Seite zu sehen."
+    },
+    "title": "Vorschau",
+    "intro": "Wähle eine Anzeige, um sie auf dem Gerät zu sehen.",
+    "board": "Board",
+    "orientation": "Ausrichtung",
+    "upright": "Hochkant",
+    "sideways": "Quer",
+    "look": "Stil",
+    "looks": {
+      "character": "Figur",
+      "face-only": "Nur Gesicht",
+      "full-color": "Vollfarbe"
+    },
+    "framesPerSecond": "Bilder pro Sekunde",
+    "distance": "Betrachtungsabstand",
+    "closeUp": "Ganz nah",
+    "atTheDesk": "Am Schreibtisch",
+    "distanceHint": "So groß wirkt es ungefähr aus {{distance}} Entfernung",
+    "shown": "Das Gerät zeigt {{text}}",
+    "tap": "{{text}}, antippen, um die Reaktion zu sehen",
+    "hints": {
+      "tap": "Tippe auf das Gerät, um die Reaktion zu sehen.",
+      "responding": "Dein Status kommt in ein paar Sekunden zurück.",
+      "response": "Diese Anzeige erscheint nach dem Antippen, danach kommt dein Status zurück."
+    },
+    "knock": {
+      "title": "Auf deinem Computer: Jemand steht an deinem Schreibtisch",
+      "ignore": "Ignorieren"
+    }
+  },
+  "docs": {
+    "statusTable": {
+      "screen": "Wert",
+      "headline": "Text auf dem Gerät"
+    }
+  },
+  "boards": {
+    "waffle": "1,64″-AMOLED",
+    "pancake": "1,46″-LCD, rund"
+  },
+  "sections": {
+    "yes": {
+      "title": "Ja, komm vorbei",
+      "note": "Grün"
+    },
+    "soon": {
+      "title": "Kurz oder bald",
+      "note": "Gelb"
+    },
+    "no": {
+      "title": "Gerade nicht",
+      "note": "Rot"
+    },
+    "away": {
+      "title": "Heute nicht da",
+      "note": "Violett"
+    },
+    "tapAtDesk": {
+      "title": "Jemand tippt auf das Gerät, während du am Schreibtisch bist",
+      "note": "Du antwortest am Computer"
+    },
+    "tapWhileAway": {
+      "title": "Jemand tippt auf das Gerät, während du weg bist",
+      "note": "Das Gerät antwortet für dich"
+    }
+  },
+  "screens": {
+    "free": {
+      "headline": "Frei",
+      "detail": "Komm gern vorbei",
+      "trigger": "Du hast Zeit zum Reden"
+    },
+    "coffee": {
+      "headline": "Kaffee?",
+      "detail": "Ich brauche eine Pause",
+      "trigger": "Du hättest gern Gesellschaft"
+    },
+    "quick": {
+      "headline": "Nur kurz",
+      "detail": "2 Minuten gehen",
+      "trigger": "Du hast ein, zwei Minuten"
+    },
+    "brb": {
+      "headline": "Gleich da",
+      "detail": "Zurück um 14:30",
+      "trigger": "Du bist kurz weg"
+    },
+    "lunch": {
+      "headline": "Mittagspause",
+      "detail": "Zurück um 13:30",
+      "trigger": "Du bist in der Mittagspause"
+    },
+    "meeting": {
+      "headline": "Besprechung",
+      "detail": "Bis 15:30",
+      "trigger": "Du bist in einer Besprechung"
+    },
+    "busy": {
+      "headline": "Beschäftigt",
+      "detail": "Frei ab 15:00",
+      "trigger": "Du bist mitten in einer Aufgabe"
+    },
+    "focus": {
+      "headline": "Fokuszeit",
+      "detail": "Bis 16:00",
+      "trigger": "Du möchtest bis zu einer bestimmten Zeit Ruhe"
+    },
+    "call": {
+      "headline": "Am Telefon",
+      "detail": "Mikro ist an",
+      "trigger": "Du sprichst gerade mit jemandem"
+    },
+    "deadline": {
+      "headline": "Deadline",
+      "detail": "Schreib mir lieber",
+      "trigger": "Du stehst unter Zeitdruck"
+    },
+    "wfh": {
+      "headline": "Homeoffice",
+      "detail": "Online, schreib mir",
+      "trigger": "Du arbeitest zu Hause"
+    },
+    "ooto": {
+      "headline": "Abwesend",
+      "detail": "Zurück am 4. Januar",
+      "trigger": "Du bist ein paar Tage nicht da"
+    },
+    "gone": {
+      "headline": "Feierabend",
+      "detail": "Zurück um 9:00",
+      "trigger": "Du bist für heute fertig"
+    },
+    "knocked": {
+      "headline": "Geklopft!",
+      "detail": "Ich schaue kurz",
+      "trigger": "Erste Reaktion, in der Farbe deines Status"
+    },
+    "coming": {
+      "headline": "Ich komme!",
+      "detail": "Einen Moment",
+      "trigger": "Du hast jetzt Zeit"
+    },
+    "five": {
+      "headline": "5 Minuten",
+      "detail": "Dann habe ich Zeit",
+      "trigger": "Du brauchst ein paar Minuten"
+    },
+    "sorry": {
+      "headline": "Jetzt nicht",
+      "detail": "Sorry, ich melde mich",
+      "trigger": "Du hast gerade keine Zeit"
+    },
+    "urgent": {
+      "headline": "Dringend?",
+      "detail": "Frag bitte Sam",
+      "trigger": "Wenn du heute nicht da bist"
+    },
+    "urgentSoon": {
+      "headline": "Dringend?",
+      "detail": "Frag bitte Sam",
+      "trigger": "Wenn du bald zurück bist"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+.prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  width: 100%;
+  padding: 9px 9px 9px 14px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: drop-in 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+
+.title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reply,
+.ignore {
+  min-height: 32px;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: var(--radius-small);
+  font-size: 0.875rem;
+}
+
+.reply {
+  background: var(--button);
+  font-weight: 600;
+}
+
+.ignore {
+  background: none;
+  color: var(--text-muted);
+}
+
+@keyframes drop-in {
+  from {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}

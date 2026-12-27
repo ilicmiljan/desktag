@@ -1,0 +1,85 @@
+---
+title: Construir e instalar
+description: Cómo instalar el firmware de DeskTag en tu placa y cambiar sus ajustes.
+sidebar:
+  order: 1
+---
+
+import { TabItem, Tabs } from '@astrojs/starlight/components'
+
+## Conseguir una placa
+
+DeskTag funciona en dos placas listas para usar, con pantalla táctil, Bluetooth y USB-C.
+
+| Nombre  | Placa                                                                                                    |
+| ------- | -------------------------------------------------------------------------------------------------------- |
+| Waffle  | [Waveshare ESP32-S3-Touch-AMOLED-1.64](https://www.waveshare.com/product/esp32-s3-touch-amoled-1.64.htm) |
+| Pancake | [Waveshare ESP32-S3-Touch-LCD-1.46](https://www.waveshare.com/esp32-s3-touch-lcd-1.46b.htm)              |
+
+Para Pancake, elige la versión con cristal protector, que en la tienda se llama «with protective cover glass».
+
+## Instalar ESP-IDF
+
+ESP-IDF es el conjunto de herramientas que compila el firmware y lo instala en la placa. Instala la versión 6.1.1 o una más reciente con la [guía de Espressif](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/).
+
+## Descargar el código
+
+Descarga el código fuente de DeskTag y descomprímelo. El firmware está en la carpeta `firmware`.
+
+## Instalar el firmware
+
+Conecta la placa por USB-C. Abre el terminal de ESP-IDF en la carpeta `firmware` y ejecuta el comando de tu placa. El comando compila el firmware, lo instala y muestra el registro.
+
+<Tabs syncKey="board">
+<TabItem label="Waffle">
+
+Waffle existe en dos revisiones con un cableado diferente, y el firmware está configurado para la V1.1. Si tienes una V1, cambia **Board revision** en los ajustes antes de instalar el firmware. V1 está impreso en la parte superior de la placa y V1.1 en el lado derecho, cerca de los pines.
+
+```sh
+idf.py --preset waffle flash monitor
+```
+
+</TabItem>
+<TabItem label="Pancake">
+
+```sh
+idf.py --preset pancake flash monitor
+```
+
+</TabItem>
+</Tabs>
+
+Si tienes varias placas conectadas, añade `-p` y el puerto serie. Pulsa Ctrl+] para salir del registro.
+
+## Cambiar los ajustes
+
+Este comando abre el menú de ajustes, que está en inglés. Todo lo importante está en **DeskTag**. Después, vuelve a instalar el firmware.
+
+<Tabs syncKey="board">
+<TabItem label="Waffle">
+
+```sh
+idf.py --preset waffle menuconfig
+```
+
+</TabItem>
+<TabItem label="Pancake">
+
+```sh
+idf.py --preset pancake menuconfig
+```
+
+</TabItem>
+</Tabs>
+
+| Ajuste                              | Opciones                               | Por defecto |
+| ----------------------------------- | -------------------------------------- | ----------- |
+| Bluetooth name                      | Hasta 29 caracteres                    | DeskTag     |
+| Language                            | Inglés, alemán o español               | Inglés      |
+| Look                                | Personaje, solo la cara o a todo color | Personaje   |
+| How far the tag is turned clockwise | Vertical, 90, 180 o 270 grados         | Vertical    |
+| Highest number of frames per second | De 1 a 60                              | 30          |
+| Brightness in percent               | De 1 a 100                             | 80          |
+| Board revision                      | V1 o V1.1, solo para Waffle            | V1.1        |
+
+Los ajustes se guardan en la carpeta `build` y se pierden si la borras. Para conservar un ajuste, añádelo a `sdkconfig.defaults`, por ejemplo `CONFIG_DESKTAG_ROTATION_HALF=y`. Los nombres están en `main/Kconfig.projbuild`.

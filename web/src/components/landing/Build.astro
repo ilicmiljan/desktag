@@ -1,0 +1,65 @@
+---
+import { BOARDS, panelWidthMm } from '../../data/boards'
+import { localize } from '../../i18n/localize'
+import { ButtonLink } from '../ButtonLink'
+import { FramedTag } from '../FramedTag'
+import stage from '../Stage.module.css'
+import Section from './Section.astro'
+
+/** The same for both boards, so their sizes compare fairly. */
+const PIXELS_PER_MM = 5
+
+const { texts, linkTo } = localize(Astro)
+const { title, intro, guide } = texts.landing.build
+---
+
+<Section id="build" title={title} intro={intro}>
+  <ul>
+    {BOARDS.map((board) => (
+      <li>
+        <div class:list={[stage.stage, 'tag']}>
+          <FramedTag
+            screenId="free"
+            text={texts.screens.free}
+            view={{ board: board.id, upright: true, look: 'character' }}
+            width={panelWidthMm(board, true) * PIXELS_PER_MM}
+            frameWidth={6}
+            client:visible={{ rootMargin: '300px' }}
+          />
+        </div>
+        <h3>{board.name}</h3>
+        <a href={board.productUrl}>{board.product}</a>
+        <p>
+          {texts.boards[board.id]}, {board.width}×{board.height}
+        </p>
+      </li>
+    ))}
+  </ul>
+  <ButtonLink href={linkTo('docs')}>{guide}</ButtonLink>
+</Section>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  li {
+    padding: 20px;
+    border-radius: var(--radius-large);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+  }
+
+  .tag {
+    height: 256px;
+    margin-bottom: 18px;
+  }
+
+  p {
+    color: var(--text-muted);
+  }
+</style>

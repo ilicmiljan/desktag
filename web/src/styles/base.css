@@ -1,0 +1,18 @@
+/* What the docs share with the other pages. */
+@import './tokens.css';
+
+h1,
+h2,
+h3 {
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+}
