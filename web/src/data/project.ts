@@ -4,6 +4,9 @@ export const SITE_URL = 'https://desktag.vercel.app'
 /** Whether search engines may show the website in their results. */
 export const ALLOW_INDEXING: boolean = false
 
+/** Where visitors can ask about their data. It is on the privacy page. */
+export const CONTACT_EMAIL = 'desktag@miljanilic.com'
+
 // The website leaves out these links while they are undefined.
 
 /** Address of the public repository. */

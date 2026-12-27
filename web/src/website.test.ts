@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ALLOW_INDEXING, SITE_URL } from './data/project'
+import { ALLOW_INDEXING, CONTACT_EMAIL, SITE_URL } from './data/project'
 
 // These tests read the finished pages in `dist`, which `npm test` builds first.
 
@@ -45,6 +45,15 @@ describe.each(PAGES)('[Integration] $address', ({ address, page }) => {
     const brokenLinks = links.filter(({ url }) => !exists(url))
 
     expect(brokenLinks.map(({ url }) => url.href)).toEqual([])
+  })
+
+  it.each(['vercel-analytics', 'vercel-speed-insights'])('has %s once, so that its visits are counted once', (name) => {
+    expect(page.querySelectorAll(name)).toHaveLength(1)
+  })
+
+  // The preview gets its link in the browser. Its own test covers that.
+  it.skipIf(address.endsWith('/preview/'))('leads to the privacy page, because it counts visits', () => {
+    expect(links.map(({ url }) => url.pathname)).toContainEqual(expect.stringMatching(/\/privacy\/$/))
   })
 
   it('leads to another language only where you pick one', () => {
@@ -141,5 +150,18 @@ it.each(['/docs/', '/de/docs/', '/es/docs/'])(
       )
 
     expect(listDocs('footer nav')).toEqual(listDocs('nav.sidebar'))
+  },
+)
+
+it.each(['/privacy/', '/de/privacy/', '/es/privacy/'])(
+  '[Integration] %s shows the email address to people, but not to bots that search the HTML',
+  (address) => {
+    const html = readFileSync(`dist${address}index.html`, 'utf8')
+    const link = getPage(address)?.querySelector('a[href^="mailto:"]')
+
+    expect(link?.textContent).toBe(CONTACT_EMAIL)
+    expect(link?.getAttribute('href')).toBe(`mailto:${CONTACT_EMAIL}`)
+    expect(html).not.toContain(CONTACT_EMAIL)
+    expect(html).not.toContain('mailto:')
   },
 )

@@ -19,7 +19,7 @@ const getReply = (id: ScreenId) => getButton(screens[id].headline)
 const getAnnouncement = () => screen.getByRole('status').textContent
 
 const openPreview = () => {
-  render(<PreviewPage texts={TEXTS.en} />)
+  render(<PreviewPage texts={TEXTS.en} privacyLink={{ name: 'Privacy', href: '/privacy/' }} />)
   return userEvent.setup()
 }
 
@@ -28,6 +28,12 @@ afterEach(() => {
 })
 
 describe('[Integration] preview', () => {
+  it('leads to the privacy page', () => {
+    openPreview()
+
+    expect(screen.getByRole('link', { name: 'Privacy' }).getAttribute('href')).toBe('/privacy/')
+  })
+
   it('shows the screen you pick on the tag', async () => {
     const user = openPreview()
 

@@ -1,6 +1,7 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n'
 import Logo from '../components/Logo.astro'
+import SiteFooter from '../components/SiteFooter.astro'
 import { LANGUAGES } from '../i18n/languages'
 import { TEXTS } from '../i18n/texts'
 import Layout from '../layouts/Layout.astro'
@@ -20,12 +21,15 @@ import Layout from '../layouts/Layout.astro'
       </p>
     ))}
   </main>
+  <SiteFooter />
 </Layout>
 
 <style>
   main {
     display: grid;
+    align-content: start;
     gap: 16px;
+    min-height: 75vh;
     max-width: var(--page-width);
     margin: 0 auto;
     padding: 20px var(--page-gutter);

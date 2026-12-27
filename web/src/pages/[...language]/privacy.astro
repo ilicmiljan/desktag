@@ -1,0 +1,50 @@
+---
+import { getEntry, render } from 'astro:content'
+import SiteFooter from '../../components/SiteFooter.astro'
+import SiteHeader from '../../components/SiteHeader.astro'
+import { getLanguagePaths } from '../../i18n/languages'
+import { localize } from '../../i18n/localize'
+import Layout from '../../layouts/Layout.astro'
+
+export const getStaticPaths = getLanguagePaths
+
+const { language } = localize(Astro)
+const page = await getEntry('privacy', language.lang)
+if (!page) throw new Error(`No privacy page in ${language.label}`)
+
+const { title, description } = page.data
+const { Content } = await render(page)
+---
+
+<Layout title={`${title} | DeskTag`} description={description}>
+  <SiteHeader />
+  <main>
+    <h1>{title}</h1>
+    <Content />
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  main {
+    display: grid;
+    gap: 16px;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 48px var(--page-gutter) 96px;
+  }
+
+  main > :global(*) {
+    max-width: 68ch;
+  }
+
+  main :global(h2) {
+    margin-top: 24px;
+    font-size: var(--subtitle-size);
+  }
+
+  main :global(ul) {
+    padding-left: 20px;
+    list-style: disc;
+  }
+</style>

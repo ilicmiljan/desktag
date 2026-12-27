@@ -1,5 +1,6 @@
 ---
 import ThemeProvider from '../components/ThemeProvider.astro'
+import VisitStatistics from '../components/VisitStatistics.astro'
 import { LANGUAGES } from '../i18n/languages'
 import { localize } from '../i18n/localize'
 import '../styles/global.css'
@@ -48,5 +49,6 @@ const address = new URL(Astro.url.pathname, Astro.site)
   </head>
   <body>
     <slot />
+    <VisitStatistics />
   </body>
 </html>
