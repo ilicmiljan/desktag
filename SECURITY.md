@@ -2,7 +2,7 @@
 
 Please do not report security vulnerabilities in public issues.
 
-Instead, email [hello@miljanilic.com](mailto:hello@miljanilic.com) with:
+Instead, email [desktag@miljanilic.com](mailto:desktag@miljanilic.com) with:
 
 - A description of the vulnerability
 - Steps to reproduce it

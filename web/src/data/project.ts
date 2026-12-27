@@ -5,7 +5,7 @@ export const SITE_URL = 'https://desktag.vercel.app'
 export const ALLOW_INDEXING: boolean = false
 
 /** Where visitors can ask about their data. It is on the privacy page. */
-export const CONTACT_EMAIL = 'hello@miljanilic.com'
+export const CONTACT_EMAIL = 'desktag@miljanilic.com'
 
 // The website leaves out these links while they are undefined.
 
