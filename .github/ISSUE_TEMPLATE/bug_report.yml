@@ -1,0 +1,40 @@
+name: Bug report
+description: Something doesn't work correctly
+labels: [bug]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where is the bug?
+      options:
+        - Firmware on Waffle V1
+        - Firmware on Waffle V1.1
+        - Firmware on Pancake
+        - Website
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens?
+      description: Also describe what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Set the status to Lunch
+        2. Tap the tag
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: For example a photo, your browser, or the log from `idf.py monitor`.
