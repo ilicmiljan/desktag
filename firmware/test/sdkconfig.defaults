@@ -1,0 +1,7 @@
+# Added to the settings of the firmware.
+
+# The tests run without a pause, which the watchdog would report.
+CONFIG_ESP_TASK_WDT_EN=n
+
+# The emulator shows the log of the UART. A board sends it over USB-C as well.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y

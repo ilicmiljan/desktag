@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "waffle",
+      "displayName": "Waffle (Waveshare ESP32-S3-Touch-AMOLED-1.64)",
+      "binaryDir": "build/waffle",
+      "cacheVariables": {
+        "DESKTAG_BOARD": "waffle",
+        "SDKCONFIG": "./build/waffle/sdkconfig",
+        "SDKCONFIG_DEFAULTS": "sdkconfig.defaults;sdkconfig.defaults.waffle"
+      },
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "ESP-IDF"
+        }
+      }
+    },
+    {
+      "name": "pancake",
+      "displayName": "Pancake (Waveshare ESP32-S3-Touch-LCD-1.46)",
+      "binaryDir": "build/pancake",
+      "cacheVariables": {
+        "DESKTAG_BOARD": "pancake",
+        "SDKCONFIG": "./build/pancake/sdkconfig",
+        "SDKCONFIG_DEFAULTS": "sdkconfig.defaults;sdkconfig.defaults.pancake"
+      },
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "ESP-IDF"
+        }
+      }
+    }
+  ]
+}
