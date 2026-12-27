@@ -8,7 +8,7 @@ export const collections = {
   docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
   // One file per language.
   privacy: defineCollection({
-    loader: glob({ pattern: '*.md', base: './src/content/privacy' }),
+    loader: glob({ pattern: '*.mdx', base: './src/content/privacy' }),
     schema: z.object({ title: z.string(), description: z.string() }),
   }),
 }

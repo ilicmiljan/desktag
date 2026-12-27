@@ -1,0 +1,10 @@
+---
+import { CONTACT_EMAIL } from '../data/project'
+
+/** Writes every character as its code. Browsers show the text as usual, but most bots that collect addresses miss it. */
+const encode = (text: string) => [...text].map((character) => `&#${character.codePointAt(0)};`).join('')
+
+const link = `<a href="${encode(`mailto:${CONTACT_EMAIL}`)}">${encode(CONTACT_EMAIL)}</a>`
+---
+
+<Fragment set:html={link} />

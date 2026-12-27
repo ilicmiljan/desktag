@@ -34,5 +34,5 @@ describe.each([
 })
 
 it.each(['de', 'es'])('the privacy page in "%s" has the outline and the links of the English one', (language) => {
-  expectSameContent(`privacy/${language}.md`, 'privacy/en.md')
+  expectSameContent(`privacy/${language}.mdx`, 'privacy/en.mdx')
 })

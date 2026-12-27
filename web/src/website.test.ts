@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ALLOW_INDEXING, SITE_URL } from './data/project'
+import { ALLOW_INDEXING, CONTACT_EMAIL, SITE_URL } from './data/project'
 
 // These tests read the finished pages in `dist`, which `npm test` builds first.
 
@@ -150,5 +150,18 @@ it.each(['/docs/', '/de/docs/', '/es/docs/'])(
       )
 
     expect(listDocs('footer nav')).toEqual(listDocs('nav.sidebar'))
+  },
+)
+
+it.each(['/privacy/', '/de/privacy/', '/es/privacy/'])(
+  '[Integration] %s shows the email address to people, but not to bots that search the HTML',
+  (address) => {
+    const html = readFileSync(`dist${address}index.html`, 'utf8')
+    const link = getPage(address)?.querySelector('a[href^="mailto:"]')
+
+    expect(link?.textContent).toBe(CONTACT_EMAIL)
+    expect(link?.getAttribute('href')).toBe(`mailto:${CONTACT_EMAIL}`)
+    expect(html).not.toContain(CONTACT_EMAIL)
+    expect(html).not.toContain('mailto:')
   },
 )
