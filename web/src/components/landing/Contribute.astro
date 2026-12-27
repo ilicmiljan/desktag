@@ -12,7 +12,7 @@ const { title, intro, guide, sourceCode } = texts.landing.contribute
   <div>
     <ButtonLink href={linkTo('docs/customize')}>{guide}</ButtonLink>
     {REPOSITORY_URL && (
-      <ButtonLink href={REPOSITORY_URL} variant="secondary">
+      <ButtonLink href={REPOSITORY_URL} variant="secondary" target="_blank">
         {sourceCode}
       </ButtonLink>
     )}

@@ -4,12 +4,13 @@ import styles from './ButtonLink.module.css'
 type ButtonLinkProps = {
   href: string
   variant?: 'primary' | 'secondary'
+  target?: '_blank'
   children: ReactNode
 }
 
-export function ButtonLink({ href, variant = 'primary', children }: ButtonLinkProps) {
+export function ButtonLink({ href, variant = 'primary', target, children }: ButtonLinkProps) {
   return (
-    <a className={styles[variant]} href={href}>
+    <a className={styles[variant]} href={href} target={target}>
       {children}
     </a>
   )

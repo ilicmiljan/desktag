@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ALLOW_INDEXING, CONTACT_EMAIL, SITE_URL } from './data/project'
+import { ALLOW_INDEXING, CONTACT_EMAIL, REPOSITORY_URL, SITE_URL } from './data/project'
 
 // These tests read the finished pages in `dist`, which `npm test` builds first.
 
@@ -91,6 +91,12 @@ describe.each(PAGES)('[Integration] $address', ({ address, page }) => {
 
     expect(files).toHaveLength(4)
     expect(files.filter((file) => !file || !existsSync(`dist${file}`))).toEqual([])
+  })
+
+  it('opens GitHub in a new tab', () => {
+    const targets = [...page.querySelectorAll(`a[href="${REPOSITORY_URL}"]`)].map((link) => link.getAttribute('target'))
+
+    expect(new Set(targets)).toEqual(new Set(['_blank']))
   })
 
   it('has the picture for shared links in its language', () => {
