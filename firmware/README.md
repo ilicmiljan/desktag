@@ -31,6 +31,10 @@ idf.py qemu monitor
 
 To run them on a board, use `idf.py flash monitor` in the same folder. Flash the firmware again afterwards.
 
+## Release
+
+Push a tag with the version, such as `v1.0.0`. GitHub then builds both boards and publishes a release with one file for each. The file for Waffle is for V1.1.
+
 ## Bluetooth
 
 A paired computer can use two characteristics:

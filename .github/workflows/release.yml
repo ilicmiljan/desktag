@@ -1,0 +1,52 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.board }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        board: [waffle, pancake]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build one file with everything to flash
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v6.1.1
+          target: esp32s3
+          path: firmware
+          command: idf.py --preset ${{ matrix.board }} merge-bin --output ../desktag-${{ matrix.board }}.bin
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktag-${{ matrix.board }}
+          path: firmware/build/desktag-${{ matrix.board }}.bin
+          if-no-files-found: error
+
+  release:
+    name: Create release
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" files/* --title "DeskTag $GITHUB_REF_NAME" --generate-notes
