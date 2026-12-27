@@ -47,14 +47,21 @@ import Layout from '../layouts/Layout.astro'
 
   .content {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 48px 64px;
+    gap: 64px;
     margin-top: 10vh;
   }
 
   .message {
     display: grid;
     gap: 16px;
+  }
+
+  @media (max-width: 760px) {
+    .content {
+      flex-direction: column;
+      gap: 48px;
+      text-align: center;
+    }
   }
 </style>
