@@ -1,6 +1,9 @@
 ---
 title: Customize
-description: Where to change the screens, languages and boards of DeskTag.
+description: Where to change the screens, languages and boards of DeskTag in the open source firmware, and how to add your own.
+head:
+  - tag: title
+    content: Customize Screens, Languages and Boards | DeskTag
 sidebar:
   order: 3
 ---

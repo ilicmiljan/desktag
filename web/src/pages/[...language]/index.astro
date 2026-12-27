@@ -6,13 +6,23 @@ import Contribute from '../../components/landing/Contribute.astro'
 import { Hero } from '../../components/landing/Hero'
 import SiteFooter from '../../components/SiteFooter.astro'
 import SiteHeader from '../../components/SiteHeader.astro'
+import { SITE_URL } from '../../data/project'
 import { getLanguagePaths } from '../../i18n/languages'
 import { localize } from '../../i18n/localize'
 import Layout from '../../layouts/Layout.astro'
 
 export const getStaticPaths = getLanguagePaths
 
-const { texts, linkTo } = localize(Astro)
+const { language, texts, linkTo } = localize(Astro)
+
+/** Tells Google which name to show above the results. It reads this only at the top address of a website. */
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'DeskTag',
+  alternateName: new URL(SITE_URL).host,
+  url: `${SITE_URL}/`,
+}
 ---
 
 <Layout {...texts.landing.page}>
@@ -33,6 +43,7 @@ const { texts, linkTo } = localize(Astro)
     </div>
   </main>
   <SiteFooter />
+  {language.lang === 'en' && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
 </Layout>
 
 <style>

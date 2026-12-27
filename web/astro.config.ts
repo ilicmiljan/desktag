@@ -12,7 +12,7 @@ export default defineConfig({
   integrations: [
     react(),
     starlight({
-      title: { en: 'DeskTag docs', de: 'DeskTag-Doku', es: 'Documentación de DeskTag' },
+      title: 'DeskTag',
       locales: LOCALES,
       sidebar: [
         { autogenerate: { directory: 'docs' } },
@@ -22,6 +22,7 @@ export default defineConfig({
           link: '/preview/',
         },
       ],
+      routeMiddleware: './src/routeData.ts',
       customCss: ['./src/styles/starlight.css'],
       components: {
         Header: './src/components/HeaderBar.astro',

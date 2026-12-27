@@ -1,6 +1,9 @@
 ---
 title: Personalizar
-description: Cómo cambiar las pantallas, los idiomas y las placas de DeskTag.
+description: Cómo cambiar las pantallas, los idiomas y las placas de DeskTag en el firmware de código abierto, y cómo añadir otros.
+head:
+  - tag: title
+    content: Personalizar pantallas, idiomas y placas | DeskTag
 sidebar:
   order: 3
 ---

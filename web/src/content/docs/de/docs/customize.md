@@ -1,6 +1,9 @@
 ---
 title: Anpassen
-description: So änderst du die Anzeigen, Sprachen und Boards von DeskTag.
+description: So änderst du die Anzeigen, Sprachen und Boards von DeskTag in der Open-Source-Firmware und fügst eigene hinzu.
+head:
+  - tag: title
+    content: Anpassen der Anzeigen, Sprachen und Boards | DeskTag
 sidebar:
   order: 3
 ---
