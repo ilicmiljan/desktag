@@ -17,7 +17,7 @@ const PAGES = readdirSync('dist', { recursive: true, encoding: 'utf8' })
 const INDEXED_PAGES = PAGES.filter(({ address }) => address !== '/404.html')
 
 /** Words that stay lowercase in the middle of a title. */
-const SMALL_WORDS = /^(an?|and|for|of|the|der|den|für|per|und|de|el|en|las|para|por|una|y)$/
+const SMALL_WORDS = /^(an?|and|for|of|the|der|den|für|per|und)$/
 
 const getPage = (address: string) => PAGES.find((candidate) => candidate.address === address)?.page
 
@@ -65,11 +65,15 @@ describe.each(PAGES)('[Integration] $address', ({ address, page }) => {
     expect(ids.filter((id, index) => ids.indexOf(id) !== index)).toEqual([])
   })
 
-  it('has a title in title case that starts or ends with the name', () => {
+  it('has a title that starts or ends with the name', () => {
+    expect(page.title).toMatch(/^DeskTag: | \| DeskTag$/)
+  })
+
+  // Spanish titles have a capital letter only in the first word and in names.
+  it.skipIf(page.documentElement.lang === 'es')('has a title in title case', () => {
     const lowercaseWords = page.title.split(' ').filter((word) => /^\p{Ll}/u.test(word) && !SMALL_WORDS.test(word))
 
     expect(lowercaseWords).toEqual([])
-    expect(page.title).toMatch(/^DeskTag: | \| DeskTag$/)
   })
 
   it('has the files of its icons and of the picture for shared links', () => {

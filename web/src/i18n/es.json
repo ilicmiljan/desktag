@@ -20,7 +20,7 @@
   },
   "landing": {
     "page": {
-      "title": "DeskTag: Pantalla de Estado de Código Abierto para Tu Escritorio",
+      "title": "DeskTag: pantalla de estado de código abierto para tu escritorio",
       "description": "DeskTag es una pantalla de código abierto para el escritorio que muestra a tus colegas si puedes hablar. Consigue una placa, instala el firmware y hazlo tuyo."
     },
     "hero": {
@@ -54,7 +54,7 @@
   },
   "preview": {
     "page": {
-      "title": "Vista Previa de Todas las Pantallas | DeskTag",
+      "title": "Vista previa de todas las pantallas | DeskTag",
       "description": "Mira todas las pantallas de DeskTag, como Libre, Reunión o Almuerzo. Elige una placa y un estilo, y toca el dispositivo para ver cómo responde.",
       "noScript": "Activa JavaScript para ver esta página."
     },
