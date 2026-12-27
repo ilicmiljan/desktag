@@ -7,7 +7,7 @@ Este sitio web no tiene cuentas, anuncios ni cookies. Cuenta las visitas y mide 
 
 ## Quién es responsable
 
-DeskTag es un proyecto de código abierto, gestionado por la persona propietaria de su [repositorio en GitHub](https://github.com/ilicmiljan/desktag). Si tienes preguntas sobre tus datos, usa la dirección de correo de la [política de seguridad](https://github.com/ilicmiljan/desktag/blob/main/SECURITY.md).
+Miljan Ilić es responsable de este sitio web y de los datos que se describen aquí. Si tienes preguntas sobre tus datos, escribe a [hello@miljanilic.com](mailto:hello@miljanilic.com).
 
 ## Alojamiento
 
