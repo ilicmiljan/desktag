@@ -1,0 +1,65 @@
+---
+title: Mount on a monitor
+description: How to 3D-print a mount for DeskTag and attach it to the back, the side or the top of your monitor.
+head:
+  - tag: title
+    content: 3D-Print a Monitor Mount | DeskTag
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import { Image } from 'astro:assets'
+import videoCover from '../../../assets/mounts/top_edge_mount_cover.jpg'
+import video from '../../../assets/mounts/top_edge_mount.mp4'
+import topEdgeMount from '../../../assets/mounts/top_edge_mount_front.jpg'
+import { MOUNTS_URL } from '../../../data/project'
+
+These 3D-printed mounts are made for Waffle. They hold it at the edge of your monitor.
+
+<Image
+  src={topEdgeMount}
+  alt="Waffle on top of a monitor, in the top edge mount"
+  width={1440}
+  height={810}
+  fit="cover"
+  position="top"
+/>
+
+## Choose a mount
+
+| Mount          | Where it goes                                                   | File                 |
+| -------------- | --------------------------------------------------------------- | -------------------- |
+| Back mount     | On the back of the monitor, with the tag on the right or on top | `back_mount.stl`     |
+| Edge mount     | On the right side of a thick monitor                            | `edge_mount.stl`     |
+| Top edge mount | On the top edge of the monitor                                  | `top_edge_mount.stl` |
+
+The <a href={MOUNTS_URL} target="_blank">README of the mounts</a> says how much space each one needs and which cables fit, and has videos that show how to attach them.
+
+## Print the mount
+
+The files are in the `mounts/models` folder of the source code. Print your mount in PETG, with a brim and without supports. If you order it from a printing service, choose MJF nylon (PA12).
+
+## Attach the mount
+
+You need four M2 × 5 mm pan head screws, 3M VHB foam tape that is 1 mm thick, and a USB-C cable.
+
+<Steps>
+
+1. If the tag goes on top of the monitor, set **How far the tag is turned clockwise** to 270 degrees in the settings and flash the board again.
+2. Screw the mount to the back of the tag, with its opening away from the USB-C port.
+3. Clean the monitor and tape the mount to it.
+4. Wait a day for the tape to set. Then plug in the cable and press it into the clip.
+
+</Steps>
+
+<video
+  src={video}
+  poster={videoCover.src}
+  width={1920}
+  height={1080}
+  aria-label="How to attach the top edge mount"
+  preload="none"
+  controls
+  playsinline
+/>

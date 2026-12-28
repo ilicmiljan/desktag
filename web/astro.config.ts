@@ -3,7 +3,13 @@ import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 import { SITE_URL } from './src/data/project.ts'
 import { LOCALES } from './src/i18n/languages.ts'
-import { TEXTS } from './src/i18n/texts.ts'
+import { TEXTS, type Texts } from './src/i18n/texts.ts'
+
+/** A label in the menu of the docs, in every language. */
+const menuLabel = (getText: (texts: Texts) => string) => ({
+  label: getText(TEXTS.en),
+  translations: { de: getText(TEXTS.de), es: getText(TEXTS.es) },
+})
 
 export default defineConfig({
   site: SITE_URL,
@@ -15,12 +21,9 @@ export default defineConfig({
       title: 'DeskTag',
       locales: LOCALES,
       sidebar: [
-        { autogenerate: { directory: 'docs' } },
-        {
-          label: TEXTS.en.navigation.preview,
-          translations: { de: TEXTS.de.navigation.preview, es: TEXTS.es.navigation.preview },
-          link: '/preview/',
-        },
+        { ...menuLabel((texts) => texts.docs.menu.build), items: ['docs', 'docs/mount'] },
+        { ...menuLabel((texts) => texts.docs.menu.develop), items: ['docs/bluetooth', 'docs/customize'] },
+        { ...menuLabel((texts) => texts.navigation.preview), link: '/preview/' },
       ],
       routeMiddleware: './src/routeData.ts',
       customCss: ['./src/styles/starlight.css'],

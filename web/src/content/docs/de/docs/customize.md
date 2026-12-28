@@ -5,10 +5,10 @@ head:
   - tag: title
     content: Anpassen der Anzeigen, Sprachen und Boards | DeskTag
 sidebar:
-  order: 3
+  order: 4
 ---
 
-Diese Seite zeigt, welche Dateien du änderst. Alle Schritte stehen in den README-Dateien der Ordner `firmware` und `web`.
+Diese Seite zeigt, welche Dateien du änderst. Alle Schritte stehen in den README-Dateien der Ordner `firmware`, `web` und `mounts`.
 
 ## Anzeigen
 
@@ -25,6 +25,10 @@ Die Schrift deckt westeuropäische Sprachen ab, hat aber keine Buchstaben wie č
 ## Boards
 
 Jedes Board ist eine Datei in `firmware/main/boards`, mit Pins und Treibern. Ein neues Board braucht außerdem seine Displaygröße, Build-Einstellungen und ein Preset. Die Firmware setzt einen ESP32-S3 mit 16 MB Flash und 8 MB PSRAM voraus.
+
+## Halterungen
+
+Die Monitorhalterungen sind in Python geschrieben, ihre Maße stehen in `mounts/src/desktag_mount/mounts.py`. Die Tests prüfen, ob Board und Kabel nach einer Änderung noch passen.
 
 ## Website und Vorschau
 

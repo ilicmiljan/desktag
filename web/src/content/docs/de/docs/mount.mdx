@@ -1,0 +1,65 @@
+---
+title: Am Monitor befestigen
+description: So druckst du eine Halterung für DeskTag mit dem 3D-Drucker und befestigst sie hinten, seitlich oder oben am Monitor.
+head:
+  - tag: title
+    content: Monitorhalterung für den 3D-Druck | DeskTag
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import { Image } from 'astro:assets'
+import videoCover from '../../../../assets/mounts/top_edge_mount_cover.jpg'
+import video from '../../../../assets/mounts/top_edge_mount.mp4'
+import topEdgeMount from '../../../../assets/mounts/top_edge_mount_front.jpg'
+import { MOUNTS_URL } from '../../../../data/project'
+
+Diese Halterungen aus dem 3D-Drucker sind für Waffle gemacht. Sie halten es am Rand deines Monitors.
+
+<Image
+  src={topEdgeMount}
+  alt="Waffle oben auf einem Monitor, in der oberen Halterung"
+  width={1440}
+  height={810}
+  fit="cover"
+  position="top"
+/>
+
+## Halterung auswählen
+
+| Halterung           | Position                                                                  | Datei                |
+| ------------------- | ------------------------------------------------------------------------- | -------------------- |
+| Hintere Halterung   | Auf der Rückseite des Monitors, mit dem Gerät rechts daneben oder darüber | `back_mount.stl`     |
+| Seitliche Halterung | An der rechten Seite eines dicken Monitors                                | `edge_mount.stl`     |
+| Obere Halterung     | Auf der Oberkante des Monitors                                            | `top_edge_mount.stl` |
+
+In der <a href={MOUNTS_URL} target="_blank">README der Halterungen</a> steht, wie viel Platz jede braucht und welche Kabel passen. Videos zeigen dort, wie du sie befestigst.
+
+## Halterung drucken
+
+Die Dateien liegen im Ordner `mounts/models` des Quellcodes. Drucke deine Halterung aus PETG, mit Brim und ohne Stützstruktur. Wenn du sie bei einem Druckdienst bestellst, wähle MJF-Nylon (PA12).
+
+## Halterung befestigen
+
+Du brauchst vier Linsenkopfschrauben M2 × 5 mm, 1 mm dickes Schaumklebeband 3M VHB und ein USB-C-Kabel.
+
+<Steps>
+
+1. Wenn das Gerät oben auf den Monitor kommt, stelle **How far the tag is turned clockwise** in den Einstellungen auf 270 Grad und flashe das Board noch einmal.
+2. Schraube die Halterung an die Rückseite des Geräts, mit der Aussparung gegenüber dem USB-C-Anschluss.
+3. Reinige den Monitor und klebe die Halterung daran fest.
+4. Warte einen Tag, bis das Klebeband fest haftet. Stecke dann das Kabel ein und drücke es in den Clip.
+
+</Steps>
+
+<video
+  src={video}
+  poster={videoCover.src}
+  width={1920}
+  height={1080}
+  aria-label="So befestigst du die obere Halterung"
+  preload="none"
+  controls
+  playsinline
+/>
