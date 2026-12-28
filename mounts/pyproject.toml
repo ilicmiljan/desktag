@@ -1,0 +1,29 @@
+[project]
+name = "desktag-mount"
+version = "0.1.0"
+description = "3D-printable monitor mounts for the DeskTag Waffle"
+readme = "README.md"
+license = "MIT"
+requires-python = "==3.13.*"
+dependencies = ["build123d>=0.15,<0.16"]
+
+[project.optional-dependencies]
+render = ["bpy==5.3.1"]
+
+[project.scripts]
+export-models = "desktag_mount.export:main"
+render-pictures = "desktag_mount.rendering.pictures:main"
+render-videos = "desktag_mount.rendering.videos:main"
+
+[dependency-groups]
+dev = ["pytest>=9", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]

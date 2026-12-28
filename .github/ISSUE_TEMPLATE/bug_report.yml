@@ -11,6 +11,7 @@ body:
         - Firmware on Waffle V1.1
         - Firmware on Pancake
         - Website
+        - Mounts
     validations:
       required: true
 
