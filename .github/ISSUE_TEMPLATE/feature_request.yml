@@ -10,6 +10,7 @@ body:
         - Firmware
         - Website
         - Both
+        - Mounts
     validations:
       required: true
 

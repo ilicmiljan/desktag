@@ -17,6 +17,8 @@ Colleagues can tap the tag to get your attention. If you are at your desk, your 
 
 The page of Pancake sells several versions. Choose the one with protective cover glass.
 
+To put a Waffle on your monitor, 3D-print one of the [mounts](mounts/README.md).
+
 ## Build one
 
 1. Install [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/) 6.1.1 or newer.
@@ -61,10 +63,11 @@ The preview is then at http://localhost:5190/preview/.
 
 Issues and pull requests are welcome, whether for a new screen, a language, another board or a fix. The README in each folder explains how to make changes and run the tests.
 
-| Folder                            | Content                                                     |
-| --------------------------------- | ----------------------------------------------------------- |
-| [`firmware/`](firmware/README.md) | The firmware, written in C++ with ESP-IDF                   |
-| [`web/`](web/README.md)           | The website with the docs and the preview, built with Astro |
+| Folder                            | Content                                                           |
+| --------------------------------- | ----------------------------------------------------------------- |
+| [`firmware/`](firmware/README.md) | The firmware, written in C++ with ESP-IDF                         |
+| [`web/`](web/README.md)           | The website with the docs and the preview, built with Astro       |
+| [`mounts/`](mounts/README.md)     | The 3D-printable monitor mounts, written in Python with build123d |
 
 The firmware and the website each have their own copy of the screens, so change a screen in both.
 
