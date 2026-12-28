@@ -88,6 +88,10 @@
     }
   },
   "docs": {
+    "menu": {
+      "build": "Construir",
+      "develop": "Desarrollar"
+    },
     "statusTable": {
       "screen": "Valor",
       "headline": "Texto en el dispositivo"

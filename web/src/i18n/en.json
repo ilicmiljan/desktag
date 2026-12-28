@@ -88,6 +88,10 @@
     }
   },
   "docs": {
+    "menu": {
+      "build": "Build",
+      "develop": "Develop"
+    },
     "statusTable": {
       "screen": "Screen",
       "headline": "Text on the tag"

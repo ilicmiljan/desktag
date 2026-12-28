@@ -12,5 +12,8 @@ export const CONTACT_EMAIL = 'desktag@miljanilic.com'
 /** Address of the public repository. */
 export const REPOSITORY_URL: string | undefined = 'https://github.com/ilicmiljan/desktag'
 
+/** Where the repository has the 3D-printable mounts. */
+export const MOUNTS_URL = `${REPOSITORY_URL}/tree/main/mounts`
+
 /** Page where people can buy you a coffee. */
 export const DONATION_URL: string | undefined = undefined

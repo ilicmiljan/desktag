@@ -5,10 +5,10 @@ head:
   - tag: title
     content: Customize Screens, Languages and Boards | DeskTag
 sidebar:
-  order: 3
+  order: 4
 ---
 
-This page shows which files to change. The README files in the `firmware` and `web` folders have every step.
+This page shows which files to change. The README files in the `firmware`, `web` and `mounts` folders have every step.
 
 ## Screens
 
@@ -25,6 +25,10 @@ The font covers Western European languages, but has no letters such as č, ć an
 ## Boards
 
 Each board is one file in `firmware/main/boards`, with its pins and drivers. A new board also needs its panel size, build settings and a preset. The firmware expects an ESP32-S3 with 16 MB of flash and 8 MB of PSRAM.
+
+## Mounts
+
+The monitor mounts are written in Python, with their sizes in `mounts/src/desktag_mount/mounts.py`. The tests check that the board and the cable still fit after a change.
 
 ## Website and preview
 

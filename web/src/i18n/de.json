@@ -88,6 +88,10 @@
     }
   },
   "docs": {
+    "menu": {
+      "build": "Bauen",
+      "develop": "Entwickeln"
+    },
     "statusTable": {
       "screen": "Wert",
       "headline": "Text auf dem Gerät"

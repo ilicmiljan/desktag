@@ -1,0 +1,65 @@
+---
+title: Montar en el monitor
+description: Cómo imprimir en 3D un soporte para DeskTag y fijarlo en la parte trasera, en el lateral o encima del monitor.
+head:
+  - tag: title
+    content: Soporte para monitor impreso en 3D | DeskTag
+sidebar:
+  order: 2
+---
+
+import { Steps } from '@astrojs/starlight/components'
+import { Image } from 'astro:assets'
+import videoCover from '../../../../assets/mounts/top_edge_mount_cover.jpg'
+import video from '../../../../assets/mounts/top_edge_mount.mp4'
+import topEdgeMount from '../../../../assets/mounts/top_edge_mount_front.jpg'
+import { MOUNTS_URL } from '../../../../data/project'
+
+Estos soportes impresos en 3D están hechos para Waffle. Lo sujetan en el borde del monitor.
+
+<Image
+  src={topEdgeMount}
+  alt="Waffle encima de un monitor, en el soporte superior"
+  width={1440}
+  height={810}
+  fit="cover"
+  position="top"
+/>
+
+## Elegir un soporte
+
+| Soporte          | Dónde va                                                                  | Archivo              |
+| ---------------- | ------------------------------------------------------------------------- | -------------------- |
+| Soporte trasero  | En la parte trasera del monitor, con el dispositivo a la derecha o encima | `back_mount.stl`     |
+| Soporte lateral  | En el lateral derecho de un monitor grueso                                | `edge_mount.stl`     |
+| Soporte superior | En el borde superior del monitor                                          | `top_edge_mount.stl` |
+
+El <a href={MOUNTS_URL} target="_blank">README de los soportes</a> indica cuánto espacio necesita cada uno y qué cables encajan, e incluye vídeos que muestran cómo fijarlos.
+
+## Imprimir el soporte
+
+Los archivos están en la carpeta `mounts/models` del código fuente. Imprime tu soporte en PETG, con borde de adherencia (brim) y sin soportes de impresión. Si lo encargas a un servicio de impresión, elige nailon MJF (PA12).
+
+## Fijar el soporte
+
+Necesitas cuatro tornillos M2 × 5 mm de cabeza alomada, cinta de espuma 3M VHB de 1 mm de grosor y un cable USB-C.
+
+<Steps>
+
+1. Si el dispositivo va encima del monitor, pon **How far the tag is turned clockwise** en 270 grados en los ajustes y vuelve a instalar el firmware.
+2. Atornilla el soporte a la parte trasera del dispositivo, con la abertura en el extremo opuesto al puerto USB-C.
+3. Limpia el monitor y pega el soporte.
+4. Espera un día para que la cinta se adhiera bien. Después, conecta el cable y encájalo en el clip.
+
+</Steps>
+
+<video
+  src={video}
+  poster={videoCover.src}
+  width={1920}
+  height={1080}
+  aria-label="Cómo fijar el soporte superior"
+  preload="none"
+  controls
+  playsinline
+/>
