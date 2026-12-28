@@ -43,7 +43,7 @@ from desktag_mount.board import (
 from desktag_mount.shapes import Range, box
 
 # Change these to fit your monitor and cable. The clip also holds cables that are
-# up to 0.6 mm thinner or thicker.
+# up to 0.2 mm thinner or 0.6 mm thicker.
 BACK_PANEL_WIDTH = 40.0
 EDGE_PANEL_DEPTH = 30.0
 CABLE_DIAMETER = 4.0
